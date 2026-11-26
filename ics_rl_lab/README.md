@@ -197,3 +197,161 @@ The code in this repository is licensed under the [Apache License 2.0](LICENSE).
 ## Contact
 
 [Simon Armleder](simon.armleder@tum.de)
+
+## VR WBC：ONNX 教师蒸馏与 PPO
+
+新增三个任务，沿用现有 WBC 的 872 维观测（各项 8 帧历史）、24 维残差动作和
+50 Hz 控制接口。原模型、原任务和部署程序不修改。
+
+| 任务 | 用途 |
+|---|---|
+| `Ics-Teleop-WBC-Distill-PM01` | 原地、小幅上肢与高度/倾角参考，蒸馏教师 |
+| `Ics-Teleop-WBC-Posture-PM01` | 扩展高度、倾角、上肢与低速移动，PPO |
+| `Ics-Teleop-WBC-Carry-PM01` | Posture + 双手分别固定的载荷，每侧启动时随机 0.1–1 kg |
+
+无需 MimicKit。训练目标在线随机生成，采用平滑过渡与部署一致的参考限速。
+目前只提供关节范围裁剪、名义目标混合和低姿态速度收缩；没有完整的姿态碰撞筛选或
+可行性规划。Carry 是两个独立刚性附载，质量与箱体惯量同步变化、无物体碰撞，
+不等于双手共同抓取同一物体，也不包含抓取、松手和提放接触切换。
+Actor 不读取载荷真值，Critic 额外读取载荷质量和位置。
+
+所有命令在 `ics_rl_lab` 执行。默认教师为仓库内
+`wholebody_teleop_ws/models/pm01_wbc/20260721_211647.onnx`。
+此文件没有包含原始训练环境，当前任务是基于部署元数据和当前 PM01 模型的兼容实现，
+不是原训练配置的完全复原。先评估教师，再以相同条件比较学生。
+
+### 1. 蒸馏
+
+```bash
+uv run scripts/distill_wbc.py \
+  --device cuda:0 --num-envs 4 --iterations 2000 \
+  --output-dir logs/distill_wbc/experiment_01
+```
+
+输出 `actor_final.pt`、周期 Actor 检查点、配置与 TensorBoard 曲线。
+教师原图固定 batch=1，当前适配器逐样本推理，先使用 4–16 个环境。
+不要直接用数千个蒸馏环境；这是教师吞吐限制，不是 PPO 环境数限制。
+蒸馏为监督学习，采样从教师执行逐渐转向学生执行，不混用教师轨迹计算标准 PPO。
+初始训练预算仅为起点，必须用闭环评估确认效果，不能仅看训练 MSE。
+
+### 2. Actor 初始化与姿态 PPO
+
+```bash
+uv run scripts/train.py Ics-Teleop-WBC-Posture-PM01 \
+  --actor-init-checkpoint logs/distill_wbc/experiment_01/actor_final.pt \
+  --num-envs 256 --agent.max-iterations 2000
+```
+
+这里只加载 Actor；Critic、探索标准差和 PPO 优化器重新初始化。
+训练时保存 `params/agent.yaml` 和 `params/env.yaml`。
+先用 64 个环境、100 轮检查，再依据评估结果和显存扩大预算。
+
+### 3. 持物 PPO / 继续训练
+
+```bash
+uv run scripts/train.py Ics-Teleop-WBC-Carry-PM01 \
+  --resume-checkpoint /完整路径/姿态训练/model_2000.pt \
+  --num-envs 256 --agent.max-iterations 2000
+```
+
+`--resume-checkpoint` 加载完整 PPO 状态，迭代数为追加训练轮数。
+当前 Posture/Carry 的 Actor/Critic 结构相同，可以切换；继续训练不等于恢复了
+物理状态、采样器状态和 RNG 的逐步精确重放。
+也可以直接从蒸馏 Actor 开始 Carry，但推荐先训练姿态任务。
+`--resume-checkpoint` 与 `--actor-init-checkpoint` 互斥。
+
+### 4. 教师和学生评估
+
+```bash
+uv run scripts/evaluate_wbc.py \
+  --task Ics-Teleop-WBC-Carry-PM01 \
+  --checkpoint ../wholebody_teleop_ws/models/pm01_wbc/20260721_211647.onnx \
+  --num-envs 4 --steps 1000 --seed 10000 --output logs/teacher_eval.json
+
+uv run scripts/evaluate_wbc.py \
+  --task Ics-Teleop-WBC-Carry-PM01 \
+  --checkpoint /完整路径/持物训练/model_4000.pt \
+  --num-envs 4 --steps 1000 --seed 10000 --output logs/student_eval.json
+```
+
+支持教师 ONNX、蒸馏 Actor-only `.pt` 和完整 PPO `.pt`。
+输出高度/上肢/平面速度 RMSE、失败终止和超时次数；包括自动重置的回合。
+共同种子用于可重复的采样条件，但不同策略的重置时机会改变后续目标序列；
+这还不是固定时序目标集上的严格配对基准。也不报告尚未定义的抓取成功率。
+
+### 5. 回放与部署
+
+```bash
+uv run scripts/play.py Ics-Teleop-WBC-Carry-PM01 \
+  --checkpoint /完整路径/持物训练/model_4000.pt \
+  --num-envs 1 --video True --video-length 1000 --num-steps 1000
+```
+
+`play.py` 读取完整 PPO 检查点，不读取 Actor-only 蒸馏文件。
+训练结束和回放会导出 ONNX。导出保留 WBC 类型、残差动作和观测历史元数据，
+发布新任务的指令范围，而不是宣称覆盖教师全部工作空间。
+可在现有 `run_quest_teleop.sh --wbc --model <导出路径>` 链路中验证；
+通用 `sim2sim.py` 尚不支持 WBC。
+
+### 参数位置与验证
+
+- 目标范围、过渡、上肢幅度：`tasks/teleop_wbc/mdp/commands.py` 的 `ULCCommandCfg`。
+- 阶段范围、奖励、终止、载荷与 PPO：`tasks/teleop_wbc/teleop_wbc_env_cfg.py`。
+- 载荷质量范围：Carry 的 `payload_mass` 事件；当前在启动时采样，每环境固定。
+- 蒸馏参数：`uv run scripts/distill_wbc.py --help`。
+- PPO/环境参数：`uv run scripts/train.py Ics-Teleop-WBC-Carry-PM01 --help`。
+
+`train.py` 使用 mjlab 的集合参数语法：区间必须是一个带引号的 Python 元组，
+例如 `--env.commands.ulc-command.height '(0.70, 0.80)'`，
+不能写成 `--env.commands.ulc-command.height 0.70 0.80`。
+同理，载荷范围写作
+`--env.events.payload-mass.params.mass-range '(0.1, 0.3)'`。
+
+```bash
+uv run pytest tests/test_wbc_training.py -q
+```
+
+短流程验证仅证明代码能够采样、更新、保存和导出，不代表学生已学会搬运。
+
+### 保守站立微调：用于排查 PPO 能力退化
+
+已有蒸馏学生在简单目标上接近教师，但直接姿态 PPO 后发生退化时，先使用新增的
+`Ics-Teleop-WBC-Stand-PM01`。这个任务固定高度 0.8 m、默认上肢、零倾角和零速度。
+原 Posture/Carry 的算法配置保持不变；不要误用它们启动此诊断实验。
+
+```bash
+uv run scripts/train.py Ics-Teleop-WBC-Stand-PM01 \
+  --actor-init-checkpoint logs/distill_wbc/student_01/actor_final.pt \
+  --num-envs 64 --agent.max-iterations 200
+```
+
+默认前 100 次更新冻结 Actor 和动作标准差，用确定性学生动作采样，只优化 Critic
+的回报 MSE。之后恢复学生高斯策略采样，执行真正的 on-policy PPO：
+动作初始标准差 0.02，固定学习率及上限 1e-5，熵系数 0。
+在小幅、零速度、接近默认高度的目标样本上，加入系数 1.0 的教师动作 MSE；
+教师只提供正则标签，不替代 PPO 执行动作。每个 minibatch 最多查询 32 个教师样本。
+这些限制不是稳定保证，也不应对所有未来载荷/大幅动作无条件使用教师约束。
+
+每 25 轮保存检查点，正常结束自动导出 ONNX。默认结果目录为
+`logs/ics_rl/pm01_teleop_wbc_stand/<时间戳>/`。
+注意 Runner 中间检查点的编号在更新后递增前保存；`model_75.pt` 仍在预热内，
+`model_100.pt` 已可能包含一次 Actor 更新，最终 `model_200.pt` 为完成 200 次更新。
+
+先用相同 Stand 任务评估初始化和训练后模型：
+
+```bash
+uv run scripts/evaluate_wbc.py --task Ics-Teleop-WBC-Stand-PM01 \
+  --checkpoint logs/distill_wbc/student_01/actor_final.pt \
+  --seed 10000 --output logs/stand_before.json
+
+uv run scripts/evaluate_wbc.py --task Ics-Teleop-WBC-Stand-PM01 \
+  --checkpoint /完整路径/站立训练/model_200.pt \
+  --seed 10000 --output logs/stand_after.json
+```
+
+失败或漂移增多时不要继续扩大目标，应比较预热内与预热后检查点，定位退化阶段。
+当前评估为手动运行，没有自动评估提前停止。确认保留站立能力后再设计下一阶段。
+可调项：`--agent.algorithm.critic-warmup-iterations`、
+`--agent.algorithm.teacher-loss-coef`、`--agent.algorithm.max-learning-rate`、
+`--agent.policy.init-noise-std`。完整续训需使用 guarded 检查点，并保留相同预热配置；
+不接受之前退化的普通 PPO 检查点作为 guarded resume。

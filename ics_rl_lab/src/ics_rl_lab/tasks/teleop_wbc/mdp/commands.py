@@ -5,6 +5,8 @@ from dataclasses import dataclass
 import torch
 from mjlab.managers.command_manager import CommandTerm, CommandTermCfg
 
+from ..references import BEND_HEIGHT_M, BEND_PITCH_RAD, REACH_ELBOW_RAD, REACH_SHOULDER_RAD
+
 
 class ULCCommand(CommandTerm):
   def __init__(self, cfg, env):
@@ -154,3 +156,64 @@ class ULCCommandCfg(CommandTermCfg):
 
   def build(self, env):
     return ULCCommand(self, env)
+
+
+class BendReachCommand(ULCCommand):
+  """One stationary bend/reach and recovery cycle per sampled reference."""
+
+  def __init__(self, cfg, env):
+    super().__init__(cfg, env)
+    self.cases = torch.as_tensor(cfg.cases, dtype=torch.float32, device=self.device)
+    self.reach_ids = [
+      [self.metadata["joint_names"].index(f"{joint}_{side}_joint")
+       for joint in ("shoulder_pitch", "elbow_pitch")]
+      for side in ("l", "r")
+    ]
+
+  def _resample_command(self, env_ids):
+    n = len(env_ids)
+    if len(self.cases):
+      indices = (
+        torch.randint(len(self.cases), (n,), device=self.device)
+        if self.cfg.sample_cases else env_ids
+      )
+      bend, left, right = self.cases[indices].T
+    else:
+      strength = 0.25 + 0.75 * torch.rand(n, 3, device=self.device)
+      mode = torch.randint(0, 5, (n,), device=self.device)
+      bend = strength[:, 0] * (mode != 1)
+      left = strength[:, 1] * ((mode == 1) | (mode == 2) | (mode == 4))
+      right = strength[:, 2] * ((mode == 1) | (mode == 3) | (mode == 4))
+
+    target = torch.zeros_like(self.goal[env_ids])
+    target[:, 3] = self.metadata["default_height"] - BEND_HEIGHT_M * bend
+    target[:, 5] = BEND_PITCH_RAD * bend
+    for ids, reach in zip(self.reach_ids, (left, right), strict=True):
+      target[:, 7 + ids[0]] = -REACH_SHOULDER_RAD * reach
+      target[:, 7 + ids[1]] = REACH_ELBOW_RAD * reach
+    arm = self.default[self.arm_ids] + target[:, [7 + i for i in self.arm_ids]]
+    target[:, [7 + i for i in self.arm_ids]] = (
+      arm.clamp(self.bounds[:, 0], self.bounds[:, 1]) - self.default[self.arm_ids]
+    )
+    self.goal[env_ids] = target
+    self.elapsed[env_ids] = 0
+
+  def _update_command(self):
+    # Stand 1 s, approach 2 s, hold 2 s, recover 2 s, stand 1 s.
+    t = self.elapsed
+    u = torch.minimum((t - 1) / 2, (7 - t) / 2).clamp(0, 1)
+    blend = (3 * u.square() - 2 * u.pow(3))[:, None]
+    self.loco[:] = self.goal[:, :7] * blend
+    height = self.metadata["default_height"]
+    self.loco[:, 3] += height * (1 - blend[:, 0])
+    self.arm_delta[:] = self.goal[:, 7:] * blend
+    self.elapsed += self._env.step_dt
+
+
+@dataclass(kw_only=True)
+class BendReachCommandCfg(ULCCommandCfg):
+  cases: tuple[tuple[float, float, float], ...] = ()
+  sample_cases: bool = False
+
+  def build(self, env):
+    return BendReachCommand(self, env)

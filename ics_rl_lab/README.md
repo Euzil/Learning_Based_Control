@@ -246,6 +246,33 @@ uv run scripts/train.py Ics-Teleop-WBC-Posture-PM01 \
 训练时保存 `params/agent.yaml` 和 `params/env.yaml`。
 先用 64 个环境、100 轮检查，再依据评估结果和显存扩大预算。
 
+### 弯腰与伸手专项训练与评估
+
+在 `ics_rl_lab` 目录运行。训练入口默认从原始 WBC 的 Actor 权重开始，使用
+`datasets/pm01_bend_reach_train.json` 的 768 条参考（含 161 条扩大幅度的样本）。每次切换动作时从数据集随机抽取一条，
+并把本次使用的数据保存在运行目录的 `train_references.json`。
+
+```bash
+# 只测原始 ONNX，默认使用 40 条固定测试参考
+uv run scripts/evaluate_bend_reach.py
+
+# 从原始 Actor 开始训练，默认用 64 个并行环境
+uv run scripts/train_bend_reach.py --iterations 100
+
+# 比较指定模型和原始 ONNX
+uv run scripts/evaluate_bend_reach.py --candidate <模型.pt或.onnx>
+
+# 比较原始 ONNX 和该训练目录中的所有 model_<迭代数>.pt
+uv run scripts/evaluate_bend_reach.py --run-dir <训练命令打印的运行目录>
+
+# 从完整 PPO 检查点追加训练，默认沿用其运行目录中的训练参考
+uv run scripts/train_bend_reach.py --resume <运行目录>/model_100.pt --iterations 100
+```
+
+评估默认读取 `benchmarks/pm01_bend_reach_eval.json`，报告保存逐条结果和指标汇总。
+批量评估按迭代数排序，原始 ONNX 只评估一次。可用 `--output` 指定报告路径，
+也可用 `--dataset` 指定另一份同格式数据集。
+
 ### 3. 持物 PPO / 继续训练
 
 ```bash

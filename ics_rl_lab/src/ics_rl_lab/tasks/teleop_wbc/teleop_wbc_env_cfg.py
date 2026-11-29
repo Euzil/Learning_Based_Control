@@ -25,6 +25,7 @@ from ics_rl_lab.tasks.locomotion.config.pm01.env_cfgs import pm01_locomotion_env
 
 from .mdp import ULCCommandCfg, ULCResidualJointPositionActionCfg, rewards
 from .mdp import observations as obs
+from .mdp.commands import BendReachCommandCfg
 from .mdp.events import randomize_payload
 
 
@@ -100,6 +101,12 @@ def wbc_env_cfg(play=False, stage="distill"):
     command.vx = (-0.15, 0.2)
     command.vy = (-0.1, 0.1)
     command.yaw_rate = (-0.3, 0.3)
+  if stage == "bendreach":
+    command = BendReachCommandCfg(
+      metadata=metadata, resampling_time_range=(8.0, 8.0),
+      height=(metadata["default_height"] - 0.10, metadata["default_height"]),
+      pitch=(0.0, 0.35), arm_amplitude=0.70,
+    )
   cfg.commands = {"ulc_command": command}
   cfg.actions = {
     "joint_pos": ULCResidualJointPositionActionCfg(
@@ -223,4 +230,9 @@ class GuardedRunnerCfg(WbcRunnerCfg):
 def wbc_rl_cfg(stage):
   if stage == "stand":
     return GuardedRunnerCfg(experiment_name="pm01_teleop_wbc_stand")
+  if stage == "bendreach":
+    return GuardedRunnerCfg(
+      experiment_name="pm01_wbc_bend_reach",
+      algorithm=GuardedAlgorithmCfg(critic_warmup_iterations=20),
+    )
   return WbcRunnerCfg(experiment_name=f"pm01_teleop_wbc_{stage}")

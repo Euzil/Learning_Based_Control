@@ -333,17 +333,18 @@ class OnPolicyRunner:
         self.writer_mp_add_scalar("Perf/total_fps", fps, self.current_learning_iteration)
         self.writer_mp_add_scalar("Perf/collection_time", locs["collection_time"], self.current_learning_iteration)
         self.writer_mp_add_scalar("Perf/learning_time", locs["learn_time"], self.current_learning_iteration)
-        self.writer_mp_add_scalar(
-            "Perf/gpu_allocated", torch.cuda.memory_allocated(self.device) / 1024**3, self.current_learning_iteration
-        )
-        self.writer_mp_add_scalar(
-            "Perf/gpu_total", torch.cuda.mem_get_info(self.device)[1] / 1024**3, self.current_learning_iteration
-        )
-        self.writer_mp_add_scalar(
-            "Perf/gpu_global_free_mem",
-            torch.cuda.mem_get_info(self.device)[0] / 1024**3,
-            self.current_learning_iteration,
-        )
+        if torch.device(self.device).type == "cuda":
+            self.writer_mp_add_scalar(
+                "Perf/gpu_allocated", torch.cuda.memory_allocated(self.device) / 1024**3, self.current_learning_iteration
+            )
+            self.writer_mp_add_scalar(
+                "Perf/gpu_total", torch.cuda.mem_get_info(self.device)[1] / 1024**3, self.current_learning_iteration
+            )
+            self.writer_mp_add_scalar(
+                "Perf/gpu_global_free_mem",
+                torch.cuda.mem_get_info(self.device)[0] / 1024**3,
+                self.current_learning_iteration,
+            )
         if len(locs["rewbuffer"][0]) > 0:
             for i in range(self.env.num_rewards):
                 mean_rew = statistics.mean(locs["rewbuffer"][i])

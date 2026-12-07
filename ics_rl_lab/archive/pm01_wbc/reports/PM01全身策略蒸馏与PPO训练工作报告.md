@@ -20,7 +20,7 @@ Quest 身体与手部追踪 ── 重定向或 IK ── 上肢参考 ──┐
 
 当前部署还包含 `WholeBodyPlanner`，可根据手部到达目标调整身体高度和倾角。后续实验需要明确这些量的唯一来源：操控器高度是必须跟踪的目标，还是允许规划器改变的偏好；不能让两条通道无意中相互覆盖。
 
-相关既有实现为 [quest_policy.py](/home/youran/Learning_Based_Control/wholebody_teleop_ws/scripts/quest_policy.py) 和 [quest_wholebody.py](/home/youran/Learning_Based_Control/wholebody_teleop_ws/scripts/quest_wholebody.py)。本阶段没有修改这两个部署文件，也没有将新策略接入真实设备验证。
+相关既有实现为 [quest_policy.py](../../../../wholebody_teleop_ws/scripts/quest_policy.py) 和 [quest_wholebody.py](../../../../wholebody_teleop_ws/scripts/quest_wholebody.py)。本阶段没有修改这两个部署文件，也没有将新策略接入真实设备验证。
 
 原 PM01 策略控制 24 个关节。遥操作仿真另外增加的头 pitch 和双腕屈伸共 3 个关节，仍由既有链路单独控制，不属于本轮新策略的 24 维输出。PM01 没有独立腰部 pitch 关节，因此前倾需要通过腿部、浮动基座和全身姿态共同实现。
 
@@ -91,7 +91,7 @@ ics_rl_lab/data/motions/MimicKit_Data/
 
 `wholebody_teleop_ws/models/pm01_wbc` 中存在 5 个 ONNX，选用现有默认模型：
 
-[20260721_211647.onnx](/home/youran/Learning_Based_Control/wholebody_teleop_ws/models/pm01_wbc/20260721_211647.onnx)。
+[20260721_211647.onnx](../../../../wholebody_teleop_ws/models/pm01_wbc/20260721_211647.onnx)。
 
 | 项目 | 教师配置 |
 |---|---|
@@ -150,7 +150,7 @@ q_target = action_offset + action_scale × policy_action + arm_delta
 
 ### 5.2 指令生成规则
 
-[commands.py](/home/youran/Learning_Based_Control/ics_rl_lab/src/ics_rl_lab/tasks/teleop_wbc/mdp/commands.py) 中：
+[commands.py](../../../src/ics_rl_lab/tasks/teleop_wbc/mdp/commands.py) 中：
 
 - `_resample_command()` 随机采样新的速度、高度、倾角和上肢参考；
 - `_update_command()` 平滑生成当前有效参考；
@@ -254,24 +254,24 @@ L_total = L_PPO + value_coef × L_value − entropy_coef × H
 
 | 新增或修改文件 | 主要内容 |
 |---|---|
-| [rl/onnx_teacher.py](/home/youran/Learning_Based_Control/ics_rl_lab/src/ics_rl_lab/rl/onnx_teacher.py) 新增 | ONNX Runtime 教师、元数据解析、输入输出检查、SHA256 和固定 batch 适配 |
-| [rl/distillation.py](/home/youran/Learning_Based_Control/ics_rl_lab/src/ics_rl_lab/rl/distillation.py) 新增 | 环境接口校验、Actor-only 保存、严格初始化加载 |
-| [rl/guarded_ppo.py](/home/youran/Learning_Based_Control/ics_rl_lab/src/ics_rl_lab/rl/guarded_ppo.py) 新增 | Critic 预热、学习率限制、教师门控正则、阶段恢复 |
-| [tasks/teleop_wbc/teleop_wbc_env_cfg.py](/home/youran/Learning_Based_Control/ics_rl_lab/src/ics_rl_lab/tasks/teleop_wbc/teleop_wbc_env_cfg.py) 新增 | 机器人、观测、动作、奖励、终止、载荷与训练配置 |
-| [tasks/teleop_wbc/mdp/commands.py](/home/youran/Learning_Based_Control/ics_rl_lab/src/ics_rl_lab/tasks/teleop_wbc/mdp/commands.py) 新增 | 随机目标、过渡、限速和指令元数据 |
-| [tasks/teleop_wbc/mdp/actions.py](/home/youran/Learning_Based_Control/ics_rl_lab/src/ics_rl_lab/tasks/teleop_wbc/mdp/actions.py) 新增 | 参考加残差、关节顺序映射、实际执行器元数据导出 |
-| [tasks/teleop_wbc/mdp/observations.py](/home/youran/Learning_Based_Control/ics_rl_lab/src/ics_rl_lab/tasks/teleop_wbc/mdp/observations.py) 新增 | 指令、本体与载荷观测，避免原地缩放污染共享状态 |
-| [tasks/teleop_wbc/mdp/rewards.py](/home/youran/Learning_Based_Control/ics_rl_lab/src/ics_rl_lab/tasks/teleop_wbc/mdp/rewards.py) 新增 | 高度、上肢、倾角和速度跟踪 |
-| [tasks/teleop_wbc/mdp/events.py](/home/youran/Learning_Based_Control/ics_rl_lab/src/ics_rl_lab/tasks/teleop_wbc/mdp/events.py) 新增 | 附载质量与惯量一致随机化 |
-| [tasks/teleop_wbc/__init__.py](/home/youran/Learning_Based_Control/ics_rl_lab/src/ics_rl_lab/tasks/teleop_wbc/__init__.py) 新增 | 注册 Distill、Posture、Carry、Stand 四个任务 |
-| [tasks/__init__.py](/home/youran/Learning_Based_Control/ics_rl_lab/src/ics_rl_lab/tasks/__init__.py) 修改 | 导入新任务，使训练入口发现注册项 |
-| [scripts/distill_wbc.py](/home/youran/Learning_Based_Control/ics_rl_lab/scripts/distill_wbc.py) 新增 | 在线监督训练、回放、日志、阶段概率及 Actor 保存 |
-| [scripts/evaluate_wbc.py](/home/youran/Learning_Based_Control/ics_rl_lab/scripts/evaluate_wbc.py) 新增 | ONNX、Actor-only、完整 PPO 的统一评估 |
-| [scripts/train.py](/home/youran/Learning_Based_Control/ics_rl_lab/scripts/train.py) 修改 | Actor 初始化、完整恢复、种子、配置保存及关闭环境 |
-| [tests/test_wbc_training.py](/home/youran/Learning_Based_Control/ics_rl_lab/tests/test_wbc_training.py) 新增 | 教师、历史、残差、载荷、过渡与接口测试 |
-| [tests/test_guarded_ppo.py](/home/youran/Learning_Based_Control/ics_rl_lab/tests/test_guarded_ppo.py) 新增 | 冻结、阶段切换、恢复、教师门控与保守配置测试 |
-| [tests/test_wbc_integration.py](/home/youran/Learning_Based_Control/ics_rl_lab/tests/test_wbc_integration.py) 新增 | 可选 GPU 训练部署数值一致性测试 |
-| [README.md](/home/youran/Learning_Based_Control/ics_rl_lab/README.md) 修改 | 命令、参数格式、任务用途、限制及诊断流程 |
+| [rl/onnx_teacher.py](../../../src/ics_rl_lab/rl/onnx_teacher.py) 新增 | ONNX Runtime 教师、元数据解析、输入输出检查、SHA256 和固定 batch 适配 |
+| [rl/distillation.py](../../../src/ics_rl_lab/rl/distillation.py) 新增 | 环境接口校验、Actor-only 保存、严格初始化加载 |
+| [rl/guarded_ppo.py](../../../src/ics_rl_lab/rl/guarded_ppo.py) 新增 | Critic 预热、学习率限制、教师门控正则、阶段恢复 |
+| [tasks/teleop_wbc/teleop_wbc_env_cfg.py](../../../src/ics_rl_lab/tasks/teleop_wbc/teleop_wbc_env_cfg.py) 新增 | 机器人、观测、动作、奖励、终止、载荷与训练配置 |
+| [tasks/teleop_wbc/mdp/commands.py](../../../src/ics_rl_lab/tasks/teleop_wbc/mdp/commands.py) 新增 | 随机目标、过渡、限速和指令元数据 |
+| [tasks/teleop_wbc/mdp/actions.py](../../../src/ics_rl_lab/tasks/teleop_wbc/mdp/actions.py) 新增 | 参考加残差、关节顺序映射、实际执行器元数据导出 |
+| [tasks/teleop_wbc/mdp/observations.py](../../../src/ics_rl_lab/tasks/teleop_wbc/mdp/observations.py) 新增 | 指令、本体与载荷观测，避免原地缩放污染共享状态 |
+| [tasks/teleop_wbc/mdp/rewards.py](../../../src/ics_rl_lab/tasks/teleop_wbc/mdp/rewards.py) 新增 | 高度、上肢、倾角和速度跟踪 |
+| [tasks/teleop_wbc/mdp/events.py](../../../src/ics_rl_lab/tasks/teleop_wbc/mdp/events.py) 新增 | 附载质量与惯量一致随机化 |
+| [tasks/teleop_wbc/__init__.py](../../../src/ics_rl_lab/tasks/teleop_wbc/__init__.py) 新增 | 注册 Distill、Posture、Carry、Stand 四个任务 |
+| [tasks/__init__.py](../../../src/ics_rl_lab/tasks/__init__.py) 修改 | 导入新任务，使训练入口发现注册项 |
+| [scripts/distill_wbc.py](../scripts/distill_wbc.py) 新增 | 在线监督训练、回放、日志、阶段概率及 Actor 保存 |
+| [scripts/evaluate_wbc.py](../scripts/evaluate_wbc.py) 新增 | ONNX、Actor-only、完整 PPO 的统一评估 |
+| [scripts/train.py](../../../scripts/train.py) 修改 | Actor 初始化、完整恢复、种子、配置保存及关闭环境 |
+| [tests/test_wbc_training.py](../../../tests/test_wbc_training.py) 新增 | 教师、历史、残差、载荷、过渡与接口测试 |
+| [tests/test_guarded_ppo.py](../../../tests/test_guarded_ppo.py) 新增 | 冻结、阶段切换、恢复、教师门控与保守配置测试 |
+| [tests/test_wbc_integration.py](../../../tests/test_wbc_integration.py) 新增 | 可选 GPU 训练部署数值一致性测试 |
+| [README.md](../../../README.md) 修改 | 命令、参数格式、任务用途、限制及诊断流程 |
 
 ### 7.1 ONNX 固定 batch 与教师加载
 
@@ -330,7 +330,7 @@ ONNX 导出保留 WBC 类型、动作顺序、实际 PD、动作偏置、缩放�
 
 学生在后两个种子下接近教师，三种子累计出现一次失败。最初只看种子 10000 时曾判断为持续漂移，多种子结果修正了这一判断：更准确的结论是小幅参考任务中整体接近教师，但存在失败样本。学生速度误差偏大的那次评估可能受到失稳过程影响，现有汇总数据不能定位其发生时间。
 
-原始数据保存在 [教师评估](/home/youran/Learning_Based_Control/ics_rl_lab/logs/teacher_eval.json)、[学生评估](/home/youran/Learning_Based_Control/ics_rl_lab/logs/student_01_eval.json) 及同目录的两个新增种子评估文件。
+原始数据保存在 [教师评估](../../../logs/teacher_eval.json)、[学生评估](../../../logs/student_01_eval.json) 及同目录的两个新增种子评估文件。
 
 ### 8.3 直接姿态 PPO 的退化
 
@@ -375,7 +375,7 @@ Actor 权重对比发现：第 25、75 轮与原蒸馏 Actor 完全相同；第 
 | 高度奖励3.0的 PPO | 4 | 0 | 5.303 | 0.04541 | 0.23606 |
 | 高度奖励0.0的 PPO | 0 | 4 | 5.867 | 0.03931 | 0.01501 |
 
-数据来源为 [训练前评估](/home/youran/Learning_Based_Control/ics_rl_lab/logs/stand_before.json)、归档中的 `stand_after.json` 和 [无高度奖励评估](/home/youran/Learning_Based_Control/ics_rl_lab/logs/stand_noheight_eval.json)。
+数据来源为 [训练前评估](../../../logs/stand_before.json)、归档中的 `stand_after.json` 和 [无高度奖励评估](../../../logs/stand_noheight_eval.json)。
 
 关闭高度奖励后，本组测试恢复正常完成回合，速度误差接近初始学生，上肢没有恶化。这支持“当前高度奖励设置参与导致退化”的判断，但还不能判定是权重、目标高度定义、支撑裕度还是其他奖励交互造成。
 
@@ -425,9 +425,9 @@ Actor 权重对比发现：第 25、75 轮与原蒸馏 Actor 完全相同；第 
 
 失败实验的配置、曲线和 JSON 证据保存在：
 
-[cleanup_20261126T171422Z.zip](/home/youran/Learning_Based_Control/ics_rl_lab/logs/_archive/cleanup_20261126T171422Z.zip)。
+[cleanup_20261126T171422Z.zip](../../../logs/_archive/cleanup_20261126T171422Z.zip)。
 
-[latest_cleanup.json](/home/youran/Learning_Based_Control/ics_rl_lab/logs/_archive/latest_cleanup.json) 和 ZIP 内 `cleanup_manifest.json` 记录清理范围。被删除的 `.pt`、`.onnx` 模型权重不在归档中；旧失败训练不再可以直接加载，但其结论和配置证据仍可查看。
+[latest_cleanup.json](../../../logs/_archive/latest_cleanup.json) 和 ZIP 内 `cleanup_manifest.json` 记录清理范围。被删除的 `.pt`、`.onnx` 模型权重不在归档中；旧失败训练不再可以直接加载，但其结论和配置证据仍可查看。
 
 当前重要保留项：
 
@@ -451,7 +451,7 @@ Actor 权重对比发现：第 25、75 轮与原蒸馏 Actor 完全相同；第 
 ### 12.1 蒸馏
 
 ```bash
-uv run scripts/distill_wbc.py \
+PYTHONPATH=scripts uv run archive/pm01_wbc/scripts/distill_wbc.py \
   --device cuda:0 --num-envs 4 --iterations 2000 \
   --output-dir logs/distill_wbc/student_02
 ```
@@ -474,7 +474,7 @@ uv run scripts/train.py Ics-Teleop-WBC-Stand-PM01 \
 
 ```bash
 for seed in 10001 10002; do
-  uv run scripts/evaluate_wbc.py \
+  PYTHONPATH=scripts uv run archive/pm01_wbc/scripts/evaluate_wbc.py \
     --task Ics-Teleop-WBC-Stand-PM01 \
     --checkpoint logs/ics_rl/pm01_teleop_wbc_stand_noheight/2026-11-26_17-03-35/model_200.pt \
     --seed "$seed" \

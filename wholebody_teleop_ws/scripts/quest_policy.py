@@ -58,7 +58,8 @@ class QuestPolicy:
         expected_action = 'ULCResidualJointPositionActionCfg' if self.is_wbc else 'JointPositionActionCfg'
         if action_types and list(action_types.values()) != [expected_action]:
             raise ValueError(f'{mode}: incompatible action type {action_types}')
-        allowed = ('ULCCommandCfg',) if self.is_wbc else ('UniformVelocityCommandCfg', 'HullVelocityCommandCfg')
+        allowed = (('ULCCommandCfg', 'ScratchReferenceCfg', 'FineTuneReferenceCfg', 'UnifiedReferenceCfg') if self.is_wbc else
+                   ('UniformVelocityCommandCfg', 'HullVelocityCommandCfg'))
         if command_types and next(iter(command_types.values())) not in allowed:
             raise ValueError(f'{mode}: incompatible command type {command_types}')
         self.names = list(joints['names'])
@@ -138,6 +139,7 @@ class QuestPolicy:
         self.arm_delta = np.zeros(24)
         self.loco_command = np.array([0., 0., 0., float(self.meta.get('default_height', .8)), 0., 0., 0.])
         self.initialized = False
+        self.last_observation = None
         for buf in self.buffers:
             buf.fill(0.)
 
@@ -204,6 +206,7 @@ class QuestPolicy:
                                           self.arm_ranges[:, 0], self.arm_ranges[:, 1])
         self.arm_delta = arm_target-self.default
         obs = self.observation(position, velocity, quaternion_xyzw, angular_velocity, command)
+        self.last_observation = obs
         action = self.session.run(None, {self.input.name: obs[None]})[0][0]
         self.last_action = vector(action, 24, 'policy action').copy()
         target = self.robot_default.copy()

@@ -54,8 +54,31 @@ def wrist_targets(command, device):
   return targets[0], targets[1:]
 
 
+def render_examples(model, frames, groups, video_dir):
+  import imageio_ffmpeg
+  import mediapy
+
+  video_dir.mkdir(parents=True, exist_ok=True)
+  mediapy.set_ffmpeg(imageio_ffmpeg.get_ffmpeg_exe())
+  model.vis.global_.offwidth, model.vis.global_.offheight = 640, 480
+  data = mujoco.MjData(model)
+  camera = mujoco.MjvCamera()
+  mujoco.mjv_defaultFreeCamera(model, camera)
+  camera.distance, camera.azimuth, camera.elevation = 2.6, 105, -10
+  base = model.body("robot/base_link").id
+  with mujoco.Renderer(model, height=480, width=640) as renderer:
+    for index, group in enumerate(groups):
+      with mediapy.VideoWriter(video_dir / f"{group}.mp4", (480, 640), fps=25) as writer:
+        for batch in frames:
+          data.qpos[:] = batch[index]
+          mujoco.mj_forward(model, data)
+          camera.lookat[:] = (*data.xpos[base, :2], .55)
+          renderer.update_scene(data, camera=camera)
+          writer.add_image(renderer.render())
+
+
 @torch.no_grad()
-def evaluate(checkpoint, dataset, device):
+def evaluate(checkpoint, dataset, device, video_dir=None):
   cases = dataset["cases"]
   cfg = load_env_cfg(TASK)
   cfg.seed = 10000
@@ -96,7 +119,16 @@ def evaluate(checkpoint, dataset, device):
     recovery_sum = torch.zeros((n, len(METRICS)), device=device)
     recovery_count = torch.zeros(n, device=device)
 
+    examples = {}
+    if video_dir is not None:
+      for index, case in enumerate(cases):
+        examples.setdefault(case["group"], index)
+      example_indices = list(examples.values())
+      frames = []
     for step in range(steps):
+      if video_dir is not None and step % 2 == 0:
+        qpos = env.unwrapped.sim.data.qpos
+        frames.append(qpos[example_indices].cpu().numpy().copy())
       t = step * dt
       alive = first_failure < 0
       if 3 <= t < 5 or t >= 7:
@@ -125,6 +157,8 @@ def evaluate(checkpoint, dataset, device):
       observation, _, done, _ = env.step(policy(observation))
       first_failure[alive & done.bool()] = (step + 1) * dt
 
+    if video_dir is not None:
+      render_examples(env.unwrapped.sim.mj_model, frames, examples, video_dir)
     results = []
     for i, case in enumerate(cases):
       failure = first_failure[i].item()
@@ -170,6 +204,7 @@ def main(
   baseline: Path = DEFAULT_TEACHER,
   dataset: Path = DATASET,
   device: str = "cuda:0",
+  video_dir: Path | None = None,
 ):
   """Evaluate only the baseline, one candidate, or all checkpoints from one run."""
   if candidate is not None and run_dir is not None:
@@ -198,7 +233,7 @@ def main(
   report = {"dataset": str(dataset), "references": data, "models": {}}
   for label, checkpoint in models:
     print(f"Evaluating {label}: {checkpoint}", flush=True)
-    results = evaluate(checkpoint, data, device)
+    results = evaluate(checkpoint, data, device, video_dir / label if video_dir else None)
     completed = sum(row["first_failure_s"] is None for row in results)
     summary = summarize(cases, results)
     report["models"][label] = {

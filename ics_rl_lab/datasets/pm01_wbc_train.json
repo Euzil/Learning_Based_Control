@@ -1,0 +1,20 @@
+{
+  "schema": "pm01_wbc_training_index_v1",
+  "control_dt_s": 0.02,
+  "sources": {
+    "loaded_pickup": {
+      "file": "pm01_loaded_pickup/manifest.json",
+      "kind": "motion_reference",
+      "train_index": "bilateral_pickup_splits.train",
+      "validation_index": "bilateral_pickup_splits.validation"
+    },
+    "bend_reach": {
+      "file": "pm01_bend_reach_train.json",
+      "kind": "command_cases"
+    },
+    "stand_locomotion_turn": {
+      "file": "pm01_wbc_locomotion_train.json",
+      "kind": "command_cases"
+    }
+  }
+}

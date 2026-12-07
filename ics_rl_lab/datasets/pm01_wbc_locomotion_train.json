@@ -1,0 +1,431 @@
+{
+  "schema": "pm01_wbc_locomotion_cases_v1",
+  "control_dt_s": 0.02,
+  "terrain": "flat",
+  "command_frame": "robot_heading",
+  "velocity_fields": [
+    "vx_m_s",
+    "vy_m_s",
+    "yaw_rate_rad_s"
+  ],
+  "nominal_height_m": 0.8,
+  "default_phase_durations_s": {
+    "settle": 2,
+    "ramp_in": 1,
+    "track": 4,
+    "ramp_out": 1,
+    "recover": 2
+  },
+  "cases": [
+    {
+      "id": "train_stand_01",
+      "category": "stand",
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "height_m": 0.65
+    },
+    {
+      "id": "train_stand_02",
+      "category": "stand",
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "height_m": 0.7
+    },
+    {
+      "id": "train_stand_03",
+      "category": "stand",
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "height_m": 0.75
+    },
+    {
+      "id": "train_stand_04",
+      "category": "stand",
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "train_forward_01",
+      "category": "forward",
+      "velocity": [
+        0.12,
+        0,
+        0
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "train_forward_02",
+      "category": "forward",
+      "velocity": [
+        0.24,
+        0,
+        0
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "train_forward_03",
+      "category": "forward",
+      "velocity": [
+        0.36,
+        0,
+        0
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "train_forward_04",
+      "category": "forward",
+      "velocity": [
+        0.48,
+        0,
+        0
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "train_backward_01",
+      "category": "backward",
+      "velocity": [
+        -0.12,
+        0,
+        0
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "train_backward_02",
+      "category": "backward",
+      "velocity": [
+        -0.24,
+        0,
+        0
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "train_backward_03",
+      "category": "backward",
+      "velocity": [
+        -0.36,
+        0,
+        0
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "train_side_step_01",
+      "category": "side_step",
+      "velocity": [
+        0,
+        -0.32,
+        0
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "train_side_step_02",
+      "category": "side_step",
+      "velocity": [
+        0,
+        -0.2,
+        0
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "train_side_step_03",
+      "category": "side_step",
+      "velocity": [
+        0,
+        -0.08,
+        0
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "train_side_step_04",
+      "category": "side_step",
+      "velocity": [
+        0,
+        0.08,
+        0
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "train_side_step_05",
+      "category": "side_step",
+      "velocity": [
+        0,
+        0.2,
+        0
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "train_side_step_06",
+      "category": "side_step",
+      "velocity": [
+        0,
+        0.32,
+        0
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "train_turn_01",
+      "category": "turn",
+      "velocity": [
+        0,
+        0,
+        -0.9
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "train_turn_02",
+      "category": "turn",
+      "velocity": [
+        0,
+        0,
+        -0.55
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "train_turn_03",
+      "category": "turn",
+      "velocity": [
+        0,
+        0,
+        -0.25
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "train_turn_04",
+      "category": "turn",
+      "velocity": [
+        0,
+        0,
+        0.25
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "train_turn_05",
+      "category": "turn",
+      "velocity": [
+        0,
+        0,
+        0.55
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "train_turn_06",
+      "category": "turn",
+      "velocity": [
+        0,
+        0,
+        0.9
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "train_walk_turn_01",
+      "category": "walk_turn",
+      "velocity": [
+        -0.2,
+        0,
+        -0.65
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "train_walk_turn_02",
+      "category": "walk_turn",
+      "velocity": [
+        -0.2,
+        0,
+        -0.35
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "train_walk_turn_03",
+      "category": "walk_turn",
+      "velocity": [
+        -0.2,
+        0,
+        0.35
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "train_walk_turn_04",
+      "category": "walk_turn",
+      "velocity": [
+        -0.2,
+        0,
+        0.65
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "train_walk_turn_05",
+      "category": "walk_turn",
+      "velocity": [
+        0.18,
+        0,
+        -0.65
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "train_walk_turn_06",
+      "category": "walk_turn",
+      "velocity": [
+        0.18,
+        0,
+        -0.35
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "train_walk_turn_07",
+      "category": "walk_turn",
+      "velocity": [
+        0.18,
+        0,
+        0.35
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "train_walk_turn_08",
+      "category": "walk_turn",
+      "velocity": [
+        0.18,
+        0,
+        0.65
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "train_walk_turn_09",
+      "category": "walk_turn",
+      "velocity": [
+        0.38,
+        0,
+        -0.65
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "train_walk_turn_10",
+      "category": "walk_turn",
+      "velocity": [
+        0.38,
+        0,
+        -0.35
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "train_walk_turn_11",
+      "category": "walk_turn",
+      "velocity": [
+        0.38,
+        0,
+        0.35
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "train_walk_turn_12",
+      "category": "walk_turn",
+      "velocity": [
+        0.38,
+        0,
+        0.65
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "train_diagonal_01",
+      "category": "diagonal",
+      "velocity": [
+        -0.18,
+        -0.22,
+        0
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "train_diagonal_02",
+      "category": "diagonal",
+      "velocity": [
+        -0.18,
+        0.22,
+        0
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "train_diagonal_03",
+      "category": "diagonal",
+      "velocity": [
+        0.2,
+        -0.22,
+        0
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "train_diagonal_04",
+      "category": "diagonal",
+      "velocity": [
+        0.2,
+        0.22,
+        0
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "train_diagonal_05",
+      "category": "diagonal",
+      "velocity": [
+        0.4,
+        -0.22,
+        0
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "train_diagonal_06",
+      "category": "diagonal",
+      "velocity": [
+        0.4,
+        0.22,
+        0
+      ],
+      "height_m": 0.8
+    }
+  ]
+}

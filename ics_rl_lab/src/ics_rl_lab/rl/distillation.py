@@ -90,5 +90,6 @@ def load_actor(path, runner, env, device):
   policy = checkpoint["policy_config"]
   if policy.get("activation") != runner.policy_cfg.get("activation"):
     raise ValueError("Actor activation mismatch")
-  runner.alg.actor_critic.actor.load_state_dict(checkpoint["actor_state_dict"], strict=True)
+  actor = getattr(runner.alg, "actor_init_module", runner.alg.actor_critic.actor)
+  actor.load_state_dict(checkpoint["actor_state_dict"], strict=True)
   print(f"[INFO] Initialized Actor from {path}; Critic, exploration std and optimizer remain fresh")

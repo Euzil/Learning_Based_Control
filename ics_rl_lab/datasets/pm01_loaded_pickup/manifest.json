@@ -1,0 +1,2936 @@
+{
+  "schema": "pm01_validated_pickup_motion_v1",
+  "dt_s": 0.02,
+  "purpose": "training_motion_reference",
+  "tool_offset_from_elbow_yaw_r_link_m": [
+    0.03,
+    0.0,
+    -0.37
+  ],
+  "attach_model": "proximity-triggered simulated weld",
+  "control_record": "joint torques from the trajectory-tracking inverse dynamics controller",
+  "scene_generator": "scripts/validate_loaded_pickup.py",
+  "trajectories": [
+    {
+      "name": "mass025_forward025",
+      "file": "mass025_forward025.npz",
+      "payload_mass_kg": 0.25,
+      "target_forward_m": 0.25,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0049299209695344995,
+      "final_payload_height_m": 0.4446443416199864,
+      "both_feet_support_fraction": 0.973,
+      "max_foot_displacement_m": 0.030548424100666022,
+      "peak_knee_flexion_deg": [
+        107.02044857522128,
+        105.71509719813042
+      ],
+      "validation_report": "../../logs/benchmarks/loaded_pickup_validation/report.json",
+      "payload_robot_collision_enabled": false,
+      "box_height_m": 0.05
+    },
+    {
+      "name": "mass015_forward025",
+      "file": "mass015_forward025.npz",
+      "payload_mass_kg": 0.15,
+      "target_forward_m": 0.25,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.004716554853137169,
+      "final_payload_height_m": 0.44460835274521043,
+      "both_feet_support_fraction": 0.973,
+      "max_foot_displacement_m": 0.0303747515751624,
+      "peak_knee_flexion_deg": [
+        107.02519509333813,
+        105.71949538655993
+      ],
+      "validation_report": "../../logs/benchmarks/loaded_pickup_validation/variants/mass_015/report.json",
+      "payload_robot_collision_enabled": false,
+      "box_height_m": 0.05
+    },
+    {
+      "name": "mass035_forward025",
+      "file": "mass035_forward025.npz",
+      "payload_mass_kg": 0.35,
+      "target_forward_m": 0.25,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.005042738475077858,
+      "final_payload_height_m": 0.4446614758350429,
+      "both_feet_support_fraction": 0.973,
+      "max_foot_displacement_m": 0.03071328233220886,
+      "peak_knee_flexion_deg": [
+        107.01704764611344,
+        105.71251882091995
+      ],
+      "validation_report": "../../logs/benchmarks/loaded_pickup_validation/variants/mass_035/report.json",
+      "payload_robot_collision_enabled": false,
+      "box_height_m": 0.05
+    },
+    {
+      "name": "mass025_forward028",
+      "file": "mass025_forward028.npz",
+      "payload_mass_kg": 0.25,
+      "target_forward_m": 0.28,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.006692489100521187,
+      "final_payload_height_m": 0.44337899718577495,
+      "both_feet_support_fraction": 0.975,
+      "max_foot_displacement_m": 0.030573960168295604,
+      "peak_knee_flexion_deg": [
+        107.74776337224318,
+        106.78931754133492
+      ],
+      "validation_report": "../../logs/benchmarks/loaded_pickup_validation/variants/forward_028/report.json",
+      "payload_robot_collision_enabled": false,
+      "box_height_m": 0.05
+    },
+    {
+      "name": "both_mass035_forward025",
+      "file": "both_mass035_forward025.npz",
+      "hands": "both",
+      "attach_model": "two proximity-triggered point constraints",
+      "grip_spacing_m": 0.48,
+      "payload_mass_kg": 0.35,
+      "target_forward_m": 0.25,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.00175218061696542,
+      "final_payload_height_m": 0.4344218839050554,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.026747987016088326,
+      "peak_knee_flexion_deg": [
+        124.94742298714445,
+        124.91662083552106
+      ],
+      "initial_knee_span_m": 0.251223261064372,
+      "hold_mean_knee_span_m": 0.2841509441821106,
+      "return_mean_vertical_load_n": [
+        1.7257835446906866,
+        1.7078028394373936
+      ],
+      "validation_report": "../../logs/benchmarks/loaded_pickup_bilateral/report.json",
+      "payload_robot_collision_enabled": false,
+      "box_height_m": 0.05
+    },
+    {
+      "name": "both_mass035_forward025_pitch42",
+      "file": "both_mass035_forward025_pitch42.npz",
+      "hands": "both",
+      "reference_pitch_deg": 42,
+      "hold_mean_torso_pitch_deg": 42.161109036919605,
+      "attach_model": "two proximity-triggered point constraints",
+      "grip_spacing_m": 0.48,
+      "payload_mass_kg": 0.35,
+      "target_forward_m": 0.25,
+      "attach_s": 7.92,
+      "hold_min_tool_error_m": 0.0011325534858161504,
+      "final_payload_height_m": 0.43601879813746125,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.024098271080542216,
+      "peak_knee_flexion_deg": [
+        119.46460158649619,
+        119.41667697247456
+      ],
+      "validation_report": "../../logs/benchmarks/loaded_pickup_bilateral_pitch_42/report.json",
+      "payload_robot_collision_enabled": false,
+      "box_height_m": 0.05
+    },
+    {
+      "name": "bilateral_mass035_forward025_pitch42_keep_lean",
+      "file": "bilateral_mass035_forward025_pitch42_keep_lean.npz",
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.35,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 8.277000000000001,
+      "hold_min_tool_error_m": 0.001136240603971424,
+      "final_payload_height_m": 0.16299362249146107,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.024344225963097963,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        42.12537422087645,
+        42.22915635103663
+      ],
+      "lift_style": "keep_lean",
+      "box_height_m": 0.05
+    },
+    {
+      "name": "bilateral_mass035_forward025_pitch42_extend_knees",
+      "file": "bilateral_mass035_forward025_pitch42_extend_knees.npz",
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.35,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 8.277000000000001,
+      "hold_min_tool_error_m": 0.001136240603971424,
+      "final_payload_height_m": 0.3635667119691221,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.01179915098047802,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.700484769871785,
+        42.23658881567206
+      ],
+      "pickup_knee_flexion_deg": [
+        98.38865422427604,
+        98.42743215596104
+      ],
+      "final_knee_flexion_deg": [
+        10.818194492960123,
+        10.645954061530647
+      ],
+      "lift_style": "extend_knees",
+      "box_height_m": 0.05
+    },
+    {
+      "name": "bilateral_mass425_forward250mm_pitch41_extend_knees",
+      "file": "bilateral_mass425_forward250mm_pitch41_extend_knees.npz",
+      "final_phase": "loaded_forward_hold",
+      "lift_style": "extend_knees",
+      "hands": "both",
+      "payload_mass_kg": 0.425,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 41.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0011671794914476172,
+      "final_payload_height_m": 0.36358370542935714,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.011161476563574475,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        40.731021184187334,
+        41.20255319006387
+      ],
+      "pickup_knee_flexion_deg": [
+        100.02770479694273,
+        100.08095337944349
+      ],
+      "final_knee_flexion_deg": [
+        10.717850658159113,
+        10.549606455192771
+      ],
+      "box_height_m": 0.05
+    },
+    {
+      "name": "bilateral_mass275_forward250mm_pitch42_extend_knees",
+      "file": "bilateral_mass275_forward250mm_pitch42_extend_knees.npz",
+      "final_phase": "loaded_forward_hold",
+      "lift_style": "extend_knees",
+      "hands": "both",
+      "payload_mass_kg": 0.275,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 8.277000000000001,
+      "hold_min_tool_error_m": 0.0011047988802506212,
+      "final_payload_height_m": 0.36359280401524313,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.011826287399892069,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.69804630252905,
+        42.23044325767782
+      ],
+      "pickup_knee_flexion_deg": [
+        98.38969104560718,
+        98.42702209788959
+      ],
+      "final_knee_flexion_deg": [
+        10.821280247840896,
+        10.657491596259565
+      ],
+      "box_height_m": 0.05
+    },
+    {
+      "name": "bilateral_mass350_forward250mm_pitch39_keep_lean",
+      "file": "bilateral_mass350_forward250mm_pitch39_keep_lean.npz",
+      "final_phase": "loaded_forward_hold",
+      "lift_style": "keep_lean",
+      "hands": "both",
+      "payload_mass_kg": 0.35,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 39.0,
+      "attach_s": 7.76,
+      "hold_min_tool_error_m": 0.0014225044849033822,
+      "final_payload_height_m": 0.16242310261692083,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.024733626797400276,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        39.2239231701506,
+        39.46862517172814
+      ],
+      "box_height_m": 0.05
+    },
+    {
+      "name": "bilateral_mass425_forward250mm_pitch41_keep_lean",
+      "file": "bilateral_mass425_forward250mm_pitch41_keep_lean.npz",
+      "final_phase": "loaded_forward_hold",
+      "lift_style": "keep_lean",
+      "hands": "both",
+      "payload_mass_kg": 0.425,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 41.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0011671794914476172,
+      "final_payload_height_m": 0.16320337037538682,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.023864450705179965,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.16586716468697,
+        41.306987703599106
+      ],
+      "box_height_m": 0.05
+    },
+    {
+      "name": "bilateral_mass200_forward240mm_pitch42_keep_lean",
+      "file": "bilateral_mass200_forward240mm_pitch42_keep_lean.npz",
+      "final_phase": "loaded_forward_hold",
+      "lift_style": "keep_lean",
+      "hands": "both",
+      "payload_mass_kg": 0.2,
+      "target_forward_m": 0.24,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0010924707741512705,
+      "final_payload_height_m": 0.16304957650482046,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.024813413974280055,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        42.131980123864125,
+        42.23185822986125
+      ],
+      "box_height_m": 0.05
+    },
+    {
+      "name": "bilateral_mass500_forward250mm_pitch42_keep_lean",
+      "file": "bilateral_mass500_forward250mm_pitch42_keep_lean.npz",
+      "final_phase": "loaded_forward_hold",
+      "lift_style": "keep_lean",
+      "hands": "both",
+      "payload_mass_kg": 0.5,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 8.277000000000001,
+      "hold_min_tool_error_m": 0.0012164961079491035,
+      "final_payload_height_m": 0.1634389557947605,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.005171432832453011,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.98658566515369,
+        42.08868992972658
+      ],
+      "box_height_m": 0.05
+    },
+    {
+      "name": "bilateral_mass650_forward250mm_pitch42_keep_lean",
+      "file": "bilateral_mass650_forward250mm_pitch42_keep_lean.npz",
+      "final_phase": "loaded_forward_hold",
+      "lift_style": "keep_lean",
+      "hands": "both",
+      "payload_mass_kg": 0.65,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 8.277000000000001,
+      "hold_min_tool_error_m": 0.0013038002390693233,
+      "final_payload_height_m": 0.16334739406850243,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.005171130377001099,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.98711828119862,
+        42.08920527927603
+      ],
+      "box_height_m": 0.05
+    },
+    {
+      "name": "bilateral_mass350_forward250mm_pitch39_extend_knees",
+      "file": "bilateral_mass350_forward250mm_pitch39_extend_knees.npz",
+      "final_phase": "loaded_forward_hold",
+      "lift_style": "extend_knees",
+      "hands": "both",
+      "payload_mass_kg": 0.35,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 39.0,
+      "attach_s": 7.76,
+      "hold_min_tool_error_m": 0.0014225044849033822,
+      "final_payload_height_m": 0.3634629944830379,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.012038362456440146,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        38.713924104246026,
+        39.2890984013686
+      ],
+      "pickup_knee_flexion_deg": [
+        103.63439089130962,
+        103.77949502600607
+      ],
+      "final_knee_flexion_deg": [
+        10.768097782084308,
+        10.681508192944843
+      ],
+      "box_height_m": 0.05
+    },
+    {
+      "name": "bilateral_mass500_forward250mm_pitch40_extend_knees",
+      "file": "bilateral_mass500_forward250mm_pitch40_extend_knees.npz",
+      "final_phase": "loaded_forward_hold",
+      "lift_style": "extend_knees",
+      "hands": "both",
+      "payload_mass_kg": 0.5,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 40.0,
+      "attach_s": 7.8180000000000005,
+      "hold_min_tool_error_m": 0.0012583714918573143,
+      "final_payload_height_m": 0.36333120886873965,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.011926391340468885,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        39.71561832838957,
+        40.28886330306583
+      ],
+      "pickup_knee_flexion_deg": [
+        101.6917580680117,
+        101.75694579464724
+      ],
+      "final_knee_flexion_deg": [
+        10.813802406757732,
+        10.640433368812946
+      ],
+      "box_height_m": 0.05
+    },
+    {
+      "name": "bilateral_mass350_forward245mm_pitch42_extend_knees",
+      "file": "bilateral_mass350_forward245mm_pitch42_extend_knees.npz",
+      "final_phase": "loaded_forward_hold",
+      "lift_style": "extend_knees",
+      "hands": "both",
+      "payload_mass_kg": 0.35,
+      "target_forward_m": 0.245,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 8.005,
+      "hold_min_tool_error_m": 0.0011318074486299653,
+      "final_payload_height_m": 0.3638388373570089,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.011783842185808023,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.68396070458835,
+        42.196218532680625
+      ],
+      "pickup_knee_flexion_deg": [
+        98.38248859290073,
+        98.44353848421567
+      ],
+      "final_knee_flexion_deg": [
+        10.811365659200819,
+        10.643493672929594
+      ],
+      "box_height_m": 0.05
+    },
+    {
+      "name": "bilateral_mass350_forward240mm_pitch42_extend_knees",
+      "file": "bilateral_mass350_forward240mm_pitch42_extend_knees.npz",
+      "final_phase": "loaded_forward_hold",
+      "lift_style": "extend_knees",
+      "hands": "both",
+      "payload_mass_kg": 0.35,
+      "target_forward_m": 0.24,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0011400182507046346,
+      "final_payload_height_m": 0.3634599196582514,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.012073647370681704,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.68020660061283,
+        42.2106264698214
+      ],
+      "pickup_knee_flexion_deg": [
+        98.36140765963968,
+        98.45411417656194
+      ],
+      "final_knee_flexion_deg": [
+        10.837203095110349,
+        10.686239782469826
+      ],
+      "box_height_m": 0.05
+    },
+    {
+      "name": "bilateral_mass200_forward250mm_pitch42_extend_knees",
+      "file": "bilateral_mass200_forward250mm_pitch42_extend_knees.npz",
+      "final_phase": "loaded_forward_hold",
+      "lift_style": "extend_knees",
+      "hands": "both",
+      "payload_mass_kg": 0.2,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 8.277000000000001,
+      "hold_min_tool_error_m": 0.001091699068173189,
+      "final_payload_height_m": 0.3636248387097248,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.011852660830617054,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.694961595197086,
+        42.22111514158343
+      ],
+      "pickup_knee_flexion_deg": [
+        98.3901617034522,
+        98.4264201565441
+      ],
+      "final_knee_flexion_deg": [
+        10.825665243013775,
+        10.669059673344286
+      ],
+      "box_height_m": 0.05
+    },
+    {
+      "name": "bilateral_mass500_forward250mm_pitch42_extend_knees",
+      "file": "bilateral_mass500_forward250mm_pitch42_extend_knees.npz",
+      "final_phase": "loaded_forward_hold",
+      "lift_style": "extend_knees",
+      "hands": "both",
+      "payload_mass_kg": 0.5,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 8.277000000000001,
+      "hold_min_tool_error_m": 0.0012164961079491035,
+      "final_payload_height_m": 0.36435050947897335,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.009891770384413532,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.586148387650546,
+        42.09097682431726
+      ],
+      "pickup_knee_flexion_deg": [
+        98.26032000988643,
+        98.30034309752335
+      ],
+      "final_knee_flexion_deg": [
+        9.731484665086732,
+        9.451244071293111
+      ],
+      "box_height_m": 0.05
+    },
+    {
+      "name": "bilateral_mass650_forward250mm_pitch42_extend_knees",
+      "file": "bilateral_mass650_forward250mm_pitch42_extend_knees.npz",
+      "final_phase": "loaded_forward_hold",
+      "lift_style": "extend_knees",
+      "hands": "both",
+      "payload_mass_kg": 0.65,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 8.277000000000001,
+      "hold_min_tool_error_m": 0.0013038002390693233,
+      "final_payload_height_m": 0.3642839252735219,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.009975212341674753,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.58325007280526,
+        42.09155541489969
+      ],
+      "pickup_knee_flexion_deg": [
+        98.26070407615897,
+        98.30186586405262
+      ],
+      "final_knee_flexion_deg": [
+        9.720114191894535,
+        9.44017714666082
+      ],
+      "box_height_m": 0.05
+    },
+    {
+      "name": "bilateral_mass150_forward240mm_pitch39_box050mm_extend_knees",
+      "file": "bilateral_mass150_forward240mm_pitch39_box050mm_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.15,
+      "target_forward_m": 0.24,
+      "reference_pitch_deg": 39.0,
+      "attach_s": 7.899,
+      "hold_min_tool_error_m": 0.0027748343333289676,
+      "final_payload_height_m": 0.3635177622377067,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.011747013189532042,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        38.70650062294418,
+        39.36634869198982
+      ],
+      "pickup_knee_flexion_deg": [
+        103.34325194170836,
+        103.33164951296695
+      ],
+      "final_knee_flexion_deg": [
+        10.790821769623914,
+        10.642518584496697
+      ]
+    },
+    {
+      "name": "bilateral_mass350_forward240mm_pitch39_box050mm_extend_knees",
+      "file": "bilateral_mass350_forward240mm_pitch39_box050mm_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.35,
+      "target_forward_m": 0.24,
+      "reference_pitch_deg": 39.0,
+      "attach_s": 7.899,
+      "hold_min_tool_error_m": 0.0017136412814057027,
+      "final_payload_height_m": 0.36340690570832623,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.011635277593625698,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        38.712563359490794,
+        39.31791365606407
+      ],
+      "pickup_knee_flexion_deg": [
+        103.35207618225229,
+        103.34267851074294
+      ],
+      "final_knee_flexion_deg": [
+        10.768061823300286,
+        10.606897614260145
+      ]
+    },
+    {
+      "name": "bilateral_mass550_forward240mm_pitch39_box050mm_extend_knees",
+      "file": "bilateral_mass550_forward240mm_pitch39_box050mm_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.55,
+      "target_forward_m": 0.24,
+      "reference_pitch_deg": 39.0,
+      "attach_s": 7.899,
+      "hold_min_tool_error_m": 0.0015534508945019585,
+      "final_payload_height_m": 0.3632992484391501,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.011516959584834185,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        38.71842237269065,
+        39.29540201140261
+      ],
+      "pickup_knee_flexion_deg": [
+        103.35731287849586,
+        103.34991716674475
+      ],
+      "final_knee_flexion_deg": [
+        10.753523264692605,
+        10.569664086863572
+      ]
+    },
+    {
+      "name": "bilateral_mass750_forward240mm_pitch39_box050mm_extend_knees",
+      "file": "bilateral_mass750_forward240mm_pitch39_box050mm_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.75,
+      "target_forward_m": 0.24,
+      "reference_pitch_deg": 39.0,
+      "attach_s": 7.899,
+      "hold_min_tool_error_m": 0.0015642841049466395,
+      "final_payload_height_m": 0.36319102028324013,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.011409920283694185,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        38.723575100626476,
+        39.28153305252705
+      ],
+      "pickup_knee_flexion_deg": [
+        103.3577909068069,
+        103.35029690016363
+      ],
+      "final_knee_flexion_deg": [
+        10.74592001483083,
+        10.537448517291333
+      ]
+    },
+    {
+      "name": "bilateral_mass150_forward250mm_pitch39_box050mm_extend_knees",
+      "file": "bilateral_mass150_forward250mm_pitch39_box050mm_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.15,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 39.0,
+      "attach_s": 7.76,
+      "hold_min_tool_error_m": 0.0021093343794813552,
+      "final_payload_height_m": 0.3635932617462713,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.012122674493387192,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        38.706004686618655,
+        39.310527915322794
+      ],
+      "pickup_knee_flexion_deg": [
+        103.63700014929393,
+        103.77810485167088
+      ],
+      "final_knee_flexion_deg": [
+        10.785993365358056,
+        10.715492735865844
+      ]
+    },
+    {
+      "name": "bilateral_mass550_forward250mm_pitch39_box050mm_extend_knees",
+      "file": "bilateral_mass550_forward250mm_pitch39_box050mm_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.55,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 39.0,
+      "attach_s": 7.76,
+      "hold_min_tool_error_m": 0.001380212238010787,
+      "final_payload_height_m": 0.36330323885108207,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.01195538477404085,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        38.718564389997276,
+        39.280574695806806
+      ],
+      "pickup_knee_flexion_deg": [
+        103.63414586614533,
+        103.77681964340826
+      ],
+      "final_knee_flexion_deg": [
+        10.758854862655678,
+        10.646134861583949
+      ]
+    },
+    {
+      "name": "bilateral_mass750_forward250mm_pitch39_box050mm_extend_knees",
+      "file": "bilateral_mass750_forward250mm_pitch39_box050mm_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.75,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 39.0,
+      "attach_s": 7.76,
+      "hold_min_tool_error_m": 0.0014448788339391924,
+      "final_payload_height_m": 0.3631805717281963,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.01187822599245455,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        38.72239825469117,
+        39.276119267848
+      ],
+      "pickup_knee_flexion_deg": [
+        103.62977671446765,
+        103.77701923014565
+      ],
+      "final_knee_flexion_deg": [
+        10.755288638076895,
+        10.617237096482674
+      ]
+    },
+    {
+      "name": "bilateral_mass150_forward240mm_pitch40_box050mm_extend_knees",
+      "file": "bilateral_mass150_forward240mm_pitch40_box050mm_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.15,
+      "target_forward_m": 0.24,
+      "reference_pitch_deg": 40.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.002641955083263535,
+      "final_payload_height_m": 0.36369903140286797,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.010764088879935291,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        39.73286387322823,
+        40.1954563482325
+      ],
+      "pickup_knee_flexion_deg": [
+        102.04736831425623,
+        102.02346365522084
+      ],
+      "final_knee_flexion_deg": [
+        10.732982086220208,
+        10.528573336634423
+      ]
+    },
+    {
+      "name": "bilateral_mass350_forward240mm_pitch40_box050mm_extend_knees",
+      "file": "bilateral_mass350_forward240mm_pitch40_box050mm_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.35,
+      "target_forward_m": 0.24,
+      "reference_pitch_deg": 40.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0016211112687130112,
+      "final_payload_height_m": 0.3635503902935565,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.010678612405996988,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        39.739238906538624,
+        40.19471946340844
+      ],
+      "pickup_knee_flexion_deg": [
+        102.04799864857246,
+        102.02436103371828
+      ],
+      "final_knee_flexion_deg": [
+        10.706821855810812,
+        10.495118780173508
+      ]
+    },
+    {
+      "name": "bilateral_mass550_forward240mm_pitch40_box050mm_extend_knees",
+      "file": "bilateral_mass550_forward240mm_pitch40_box050mm_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.55,
+      "target_forward_m": 0.24,
+      "reference_pitch_deg": 40.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0014936667578936348,
+      "final_payload_height_m": 0.36341659020328115,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.010602385749881774,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        39.742169502176964,
+        40.19549260691984
+      ],
+      "pickup_knee_flexion_deg": [
+        102.04898518009645,
+        102.02659417090797
+      ],
+      "final_knee_flexion_deg": [
+        10.694468829970099,
+        10.464253085775379
+      ]
+    },
+    {
+      "name": "bilateral_mass750_forward240mm_pitch40_box050mm_extend_knees",
+      "file": "bilateral_mass750_forward240mm_pitch40_box050mm_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.75,
+      "target_forward_m": 0.24,
+      "reference_pitch_deg": 40.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0015221824667507706,
+      "final_payload_height_m": 0.36331406216599665,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.010525289328415038,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        39.74558381266832,
+        40.19652163725793
+      ],
+      "pickup_knee_flexion_deg": [
+        102.05009072119056,
+        102.0257483630044
+      ],
+      "final_knee_flexion_deg": [
+        10.692026842657375,
+        10.436470054838322
+      ]
+    },
+    {
+      "name": "bilateral_mass150_forward250mm_pitch40_box050mm_extend_knees",
+      "file": "bilateral_mass150_forward250mm_pitch40_box050mm_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.15,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 40.0,
+      "attach_s": 7.8180000000000005,
+      "hold_min_tool_error_m": 0.0013314925557854583,
+      "final_payload_height_m": 0.3635600210557797,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.012064092289601085,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        39.70451476488982,
+        40.28718699421102
+      ],
+      "pickup_knee_flexion_deg": [
+        101.69645648669376,
+        101.76170106721551
+      ],
+      "final_knee_flexion_deg": [
+        10.830121792327212,
+        10.694190955873712
+      ]
+    },
+    {
+      "name": "bilateral_mass250_forward250mm_pitch40_box040mm_extend_knees",
+      "file": "bilateral_mass250_forward250mm_pitch40_box040mm_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "box_height_m": 0.04,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.25,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 40.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0012645171440337532,
+      "final_payload_height_m": 0.3584078691511592,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.013052549148136531,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        39.69475770746887,
+        40.17053884393852
+      ],
+      "pickup_knee_flexion_deg": [
+        101.70127922651515,
+        101.9187478077696
+      ],
+      "final_knee_flexion_deg": [
+        11.606375180779455,
+        10.822682165003805
+      ]
+    },
+    {
+      "name": "bilateral_mass250_forward250mm_pitch40_box065mm_extend_knees",
+      "file": "bilateral_mass250_forward250mm_pitch40_box065mm_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "box_height_m": 0.065,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.25,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 40.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0010598718815508907,
+      "final_payload_height_m": 0.371042253441733,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.01197565801375588,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        39.65956424265988,
+        40.22867450096607
+      ],
+      "pickup_knee_flexion_deg": [
+        101.03726984969292,
+        101.10243379199544
+      ],
+      "final_knee_flexion_deg": [
+        10.803696176874764,
+        10.656317076615908
+      ]
+    },
+    {
+      "name": "bilateral_mass350_forward250mm_pitch40_box050mm_extend_knees",
+      "file": "bilateral_mass350_forward250mm_pitch40_box050mm_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.35,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 40.0,
+      "attach_s": 7.8180000000000005,
+      "hold_min_tool_error_m": 0.0012112178709777952,
+      "final_payload_height_m": 0.3634225826998926,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.011986758180833426,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        39.71292331662404,
+        40.28967323377708
+      ],
+      "pickup_knee_flexion_deg": [
+        101.69391270507634,
+        101.75842392124353
+      ],
+      "final_knee_flexion_deg": [
+        10.817048592204888,
+        10.663343384187957
+      ]
+    },
+    {
+      "name": "bilateral_mass750_forward250mm_pitch40_box050mm_extend_knees",
+      "file": "bilateral_mass750_forward250mm_pitch40_box050mm_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.75,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 40.0,
+      "attach_s": 7.8180000000000005,
+      "hold_min_tool_error_m": 0.001385348032968596,
+      "final_payload_height_m": 0.36319612527879086,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.011841943173740044,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        39.71914901210727,
+        40.286234885678645
+      ],
+      "pickup_knee_flexion_deg": [
+        101.68883270104631,
+        101.75632454911583
+      ],
+      "final_knee_flexion_deg": [
+        10.815445557513472,
+        10.609672564473398
+      ]
+    },
+    {
+      "name": "bilateral_mass150_forward240mm_pitch41_box050mm_extend_knees",
+      "file": "bilateral_mass150_forward240mm_pitch41_box050mm_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.15,
+      "target_forward_m": 0.24,
+      "reference_pitch_deg": 41.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0015372692184229908,
+      "final_payload_height_m": 0.36357977803410496,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.01264129101746169,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        40.663926756763765,
+        41.25220113068285
+      ],
+      "pickup_knee_flexion_deg": [
+        100.0782603453413,
+        100.11924902647976
+      ],
+      "final_knee_flexion_deg": [
+        10.912560987209554,
+        10.786348185217747
+      ]
+    },
+    {
+      "name": "bilateral_mass350_forward240mm_pitch41_box050mm_extend_knees",
+      "file": "bilateral_mass350_forward240mm_pitch41_box050mm_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.35,
+      "target_forward_m": 0.24,
+      "reference_pitch_deg": 41.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0012621519532214484,
+      "final_payload_height_m": 0.36341353069446125,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.012567490754536252,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        40.66651459409341,
+        41.246997967594346
+      ],
+      "pickup_knee_flexion_deg": [
+        100.07387092657044,
+        100.1221452659936
+      ],
+      "final_knee_flexion_deg": [
+        10.903161171245621,
+        10.756381337094009
+      ]
+    },
+    {
+      "name": "bilateral_mass550_forward240mm_pitch41_box050mm_extend_knees",
+      "file": "bilateral_mass550_forward240mm_pitch41_box050mm_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.55,
+      "target_forward_m": 0.24,
+      "reference_pitch_deg": 41.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0013106038152988486,
+      "final_payload_height_m": 0.3632912748707584,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.012509450191803056,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        40.670463609914826,
+        41.24419789321557
+      ],
+      "pickup_knee_flexion_deg": [
+        100.06162741123892,
+        100.13210078029657
+      ],
+      "final_knee_flexion_deg": [
+        10.900015663919723,
+        10.730966467965485
+      ]
+    },
+    {
+      "name": "bilateral_mass750_forward240mm_pitch41_box050mm_extend_knees",
+      "file": "bilateral_mass750_forward240mm_pitch41_box050mm_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.75,
+      "target_forward_m": 0.24,
+      "reference_pitch_deg": 41.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0014086098125489352,
+      "final_payload_height_m": 0.363181921840857,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.012448010319568704,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        40.672926871540305,
+        41.24228348497664
+      ],
+      "pickup_knee_flexion_deg": [
+        100.05800885536185,
+        100.13359770977215
+      ],
+      "final_knee_flexion_deg": [
+        10.901825033987988,
+        10.708411457229579
+      ]
+    },
+    {
+      "name": "bilateral_mass150_forward250mm_pitch41_box050mm_extend_knees",
+      "file": "bilateral_mass150_forward250mm_pitch41_box050mm_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.15,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 41.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0010763021280204897,
+      "final_payload_height_m": 0.3637027130891638,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.011263280355752362,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        40.727448917742215,
+        41.20051112570265
+      ],
+      "pickup_knee_flexion_deg": [
+        100.02784194756887,
+        100.08334356215522
+      ],
+      "final_knee_flexion_deg": [
+        10.735051525732299,
+        10.588267628012058
+      ]
+    },
+    {
+      "name": "bilateral_mass350_forward250mm_pitch41_box050mm_extend_knees",
+      "file": "bilateral_mass350_forward250mm_pitch41_box050mm_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.35,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 41.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0011267192191100983,
+      "final_payload_height_m": 0.36361884499062,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.011192065249036435,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        40.72977142746362,
+        41.201679580513144
+      ],
+      "pickup_knee_flexion_deg": [
+        100.02834156011357,
+        100.08193416625674
+      ],
+      "final_knee_flexion_deg": [
+        10.72035366183581,
+        10.560762368509474
+      ]
+    },
+    {
+      "name": "bilateral_mass550_forward250mm_pitch41_box050mm_extend_knees",
+      "file": "bilateral_mass550_forward250mm_pitch41_box050mm_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.55,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 41.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0012395951548716598,
+      "final_payload_height_m": 0.36352200462051226,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.011114530662144836,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        40.73256773883905,
+        41.20207573265577
+      ],
+      "pickup_knee_flexion_deg": [
+        100.0294381721929,
+        100.07673363035182
+      ],
+      "final_knee_flexion_deg": [
+        10.718184354797668,
+        10.53218663612839
+      ]
+    },
+    {
+      "name": "bilateral_mass750_forward250mm_pitch41_box050mm_extend_knees",
+      "file": "bilateral_mass750_forward250mm_pitch41_box050mm_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.75,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 41.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0013809469682309387,
+      "final_payload_height_m": 0.3644027366566274,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.012301826321070733,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        40.507309959379846,
+        41.13582395035409
+      ],
+      "pickup_knee_flexion_deg": [
+        99.84079271004855,
+        99.87986367446823
+      ],
+      "final_knee_flexion_deg": [
+        9.458325662688182,
+        9.129340548407862
+      ]
+    },
+    {
+      "name": "bilateral_mass150_forward240mm_pitch42_box050mm_extend_knees",
+      "file": "bilateral_mass150_forward240mm_pitch42_box050mm_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.15,
+      "target_forward_m": 0.24,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0011086590576700629,
+      "final_payload_height_m": 0.3635562299627559,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.01214343077468715,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.67835123779699,
+        42.206375909140675
+      ],
+      "pickup_knee_flexion_deg": [
+        98.36341203912403,
+        98.45544921594986
+      ],
+      "final_knee_flexion_deg": [
+        10.845846430365915,
+        10.71430272394233
+      ]
+    },
+    {
+      "name": "bilateral_mass550_forward240mm_pitch42_box050mm_extend_knees",
+      "file": "bilateral_mass550_forward240mm_pitch42_box050mm_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.55,
+      "target_forward_m": 0.24,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0012998128865878995,
+      "final_payload_height_m": 0.3642945323023554,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.011204023967895058,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.53495336825896,
+        42.08509631940762
+      ],
+      "pickup_knee_flexion_deg": [
+        98.15250848618615,
+        98.26146081441358
+      ],
+      "final_knee_flexion_deg": [
+        9.574106941257677,
+        9.287515288205745
+      ]
+    },
+    {
+      "name": "bilateral_mass750_forward240mm_pitch42_box050mm_extend_knees",
+      "file": "bilateral_mass750_forward240mm_pitch42_box050mm_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.75,
+      "target_forward_m": 0.24,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0013980914358632014,
+      "final_payload_height_m": 0.3641933304730746,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.011323705452740144,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.530642014288794,
+        42.08738552271551
+      ],
+      "pickup_knee_flexion_deg": [
+        98.15371887278513,
+        98.2628434445759
+      ],
+      "final_knee_flexion_deg": [
+        9.559952783495776,
+        9.27229284240773
+      ]
+    },
+    {
+      "name": "bilateral_mass250_forward242mm_pitch42_box050mm_extend_knees",
+      "file": "bilateral_mass250_forward242mm_pitch42_box050mm_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.25,
+      "target_forward_m": 0.242,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 8.074,
+      "hold_min_tool_error_m": 0.001469246136869943,
+      "final_payload_height_m": 0.3654366469170448,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.018499828677865107,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.26862054622664,
+        42.34323864366329
+      ],
+      "pickup_knee_flexion_deg": [
+        98.00141180453288,
+        97.92486239446689
+      ],
+      "final_knee_flexion_deg": [
+        8.884857379774342,
+        8.371973530920826
+      ]
+    },
+    {
+      "name": "bilateral_mass450_forward242mm_pitch42_box050mm_extend_knees",
+      "file": "bilateral_mass450_forward242mm_pitch42_box050mm_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.45,
+      "target_forward_m": 0.242,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 8.074,
+      "hold_min_tool_error_m": 0.0013299245973052546,
+      "final_payload_height_m": 0.3653462561185253,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.01880908210066886,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.26005109503237,
+        42.34750966411889
+      ],
+      "pickup_knee_flexion_deg": [
+        97.99907796017901,
+        97.92157922847727
+      ],
+      "final_knee_flexion_deg": [
+        8.863192077613524,
+        8.328392382318702
+      ]
+    },
+    {
+      "name": "bilateral_mass600_forward242mm_pitch42_box050mm_extend_knees",
+      "file": "bilateral_mass600_forward242mm_pitch42_box050mm_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.6,
+      "target_forward_m": 0.242,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 8.074,
+      "hold_min_tool_error_m": 0.0013607366799201232,
+      "final_payload_height_m": 0.365277638090337,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.019027014833556437,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.2538371150988,
+        42.35259157834683
+      ],
+      "pickup_knee_flexion_deg": [
+        97.99605980897515,
+        97.91818422700418
+      ],
+      "final_knee_flexion_deg": [
+        8.850054880361744,
+        8.297882462179276
+      ]
+    },
+    {
+      "name": "bilateral_mass250_forward246mm_pitch42_box050mm_extend_knees",
+      "file": "bilateral_mass250_forward246mm_pitch42_box050mm_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.25,
+      "target_forward_m": 0.246,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 7.747,
+      "hold_min_tool_error_m": 0.0010866756281032194,
+      "final_payload_height_m": 0.3637003935434094,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.0120375894831318,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.680582284960295,
+        42.18674507854994
+      ],
+      "pickup_knee_flexion_deg": [
+        98.35722052581997,
+        98.45061955431058
+      ],
+      "final_knee_flexion_deg": [
+        10.845902536391401,
+        10.688905726275493
+      ]
+    },
+    {
+      "name": "bilateral_mass450_forward246mm_pitch42_box050mm_extend_knees",
+      "file": "bilateral_mass450_forward246mm_pitch42_box050mm_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.45,
+      "target_forward_m": 0.246,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 7.747,
+      "hold_min_tool_error_m": 0.001182714148000078,
+      "final_payload_height_m": 0.36362538220074214,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.01196113809208635,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.68561587366794,
+        42.19634490736864
+      ],
+      "pickup_knee_flexion_deg": [
+        98.35736505495176,
+        98.44797237977438
+      ],
+      "final_knee_flexion_deg": [
+        10.841560409248034,
+        10.66000526597266
+      ]
+    },
+    {
+      "name": "bilateral_mass600_forward246mm_pitch42_box050mm_extend_knees",
+      "file": "bilateral_mass600_forward246mm_pitch42_box050mm_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.6,
+      "target_forward_m": 0.246,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 7.747,
+      "hold_min_tool_error_m": 0.001273291451222308,
+      "final_payload_height_m": 0.36449800631774754,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.010990423956429646,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.546087916068075,
+        42.08453789539391
+      ],
+      "pickup_knee_flexion_deg": [
+        98.18550394955355,
+        98.24905055724135
+      ],
+      "final_knee_flexion_deg": [
+        9.59819882210755,
+        9.309446624514653
+      ]
+    },
+    {
+      "name": "bilateral_mass250_forward248mm_pitch42_box050mm_extend_knees",
+      "file": "bilateral_mass250_forward248mm_pitch42_box050mm_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.25,
+      "target_forward_m": 0.248,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 8.079,
+      "hold_min_tool_error_m": 0.0010908953715267477,
+      "final_payload_height_m": 0.3636977213562587,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.012935995179222441,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.654153131300816,
+        42.239253389093136
+      ],
+      "pickup_knee_flexion_deg": [
+        98.41030635638842,
+        98.48486729008778
+      ],
+      "final_knee_flexion_deg": [
+        10.94459724216903,
+        10.80619733654356
+      ]
+    },
+    {
+      "name": "bilateral_mass450_forward248mm_pitch42_box050mm_extend_knees",
+      "file": "bilateral_mass450_forward248mm_pitch42_box050mm_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.45,
+      "target_forward_m": 0.248,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 8.079,
+      "hold_min_tool_error_m": 0.0011842935293287233,
+      "final_payload_height_m": 0.3636149149788554,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.012862120325356935,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.658860849565116,
+        42.25247582749826
+      ],
+      "pickup_knee_flexion_deg": [
+        98.40916631153213,
+        98.48554993735421
+      ],
+      "final_knee_flexion_deg": [
+        10.944460830767618,
+        10.778901453661444
+      ]
+    },
+    {
+      "name": "bilateral_mass600_forward248mm_pitch42_box050mm_extend_knees",
+      "file": "bilateral_mass600_forward248mm_pitch42_box050mm_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.6,
+      "target_forward_m": 0.248,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 8.079,
+      "hold_min_tool_error_m": 0.0012716088629647327,
+      "final_payload_height_m": 0.3643761013721739,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.009286439677233959,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.608836934239314,
+        42.09721023820869
+      ],
+      "pickup_knee_flexion_deg": [
+        98.25880477066931,
+        98.33052385754108
+      ],
+      "final_knee_flexion_deg": [
+        9.776551127816516,
+        9.528646285059263
+      ]
+    },
+    {
+      "name": "bilateral_mass150_forward250mm_pitch42_box050mm_extend_knees",
+      "file": "bilateral_mass150_forward250mm_pitch42_box050mm_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.15,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 8.277000000000001,
+      "hold_min_tool_error_m": 0.0011115754647371386,
+      "final_payload_height_m": 0.363655616207001,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.011869711173696357,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.69350946083321,
+        42.210943993539715
+      ],
+      "pickup_knee_flexion_deg": [
+        98.39026400614314,
+        98.42616443376907
+      ],
+      "final_knee_flexion_deg": [
+        10.829025320836136,
+        10.675918922906417
+      ]
+    },
+    {
+      "name": "bilateral_mass250_forward250mm_pitch42_box065mm_extend_knees",
+      "file": "bilateral_mass250_forward250mm_pitch42_box065mm_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "box_height_m": 0.065,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.25,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0010723534982910587,
+      "final_payload_height_m": 0.3710808154118574,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.012071425793983473,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.63452787128787,
+        42.220837118439235
+      ],
+      "pickup_knee_flexion_deg": [
+        97.8044059381169,
+        97.83591110587982
+      ],
+      "final_knee_flexion_deg": [
+        10.848951405855852,
+        10.686326881770208
+      ]
+    },
+    {
+      "name": "bilateral_mass550_forward250mm_pitch42_box050mm_extend_knees",
+      "file": "bilateral_mass550_forward250mm_pitch42_box050mm_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.55,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 8.277000000000001,
+      "hold_min_tool_error_m": 0.001245052778998352,
+      "final_payload_height_m": 0.36432942725864703,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.009920505781945062,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.585215408642064,
+        42.091179927022864
+      ],
+      "pickup_knee_flexion_deg": [
+        98.2604243139725,
+        98.30087033186629
+      ],
+      "final_knee_flexion_deg": [
+        9.727493922146861,
+        9.44725850447423
+      ]
+    },
+    {
+      "name": "bilateral_mass550_forward250mm_pitch42_box065mm_extend_knees",
+      "file": "bilateral_mass550_forward250mm_pitch42_box065mm_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "box_height_m": 0.065,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.55,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0012345593344728028,
+      "final_payload_height_m": 0.3709486807773523,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.011956934051500466,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.640922354861615,
+        42.22983340034457
+      ],
+      "pickup_knee_flexion_deg": [
+        97.80262444899984,
+        97.83503915376915
+      ],
+      "final_knee_flexion_deg": [
+        10.846166770355378,
+        10.644782576084149
+      ]
+    },
+    {
+      "name": "bilateral_mass750_forward250mm_pitch42_box050mm_extend_knees",
+      "file": "bilateral_mass750_forward250mm_pitch42_box050mm_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.75,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 8.277000000000001,
+      "hold_min_tool_error_m": 0.0013637778806980447,
+      "final_payload_height_m": 0.3642337107249549,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.010027043147307652,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.58124116812777,
+        42.09189278890655
+      ],
+      "pickup_knee_flexion_deg": [
+        98.26080864830084,
+        98.3023164243547
+      ],
+      "final_knee_flexion_deg": [
+        9.713450952306786,
+        9.433798147587682
+      ]
+    },
+    {
+      "name": "bilateral_mass150_forward240mm_pitch39_box050mm_keep_lean",
+      "file": "bilateral_mass150_forward240mm_pitch39_box050mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.15,
+      "target_forward_m": 0.24,
+      "reference_pitch_deg": 39.0,
+      "attach_s": 7.899,
+      "hold_min_tool_error_m": 0.0027748343333289676,
+      "final_payload_height_m": 0.16249451086398206,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.024674602683857193,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        39.27471801940109,
+        39.497545588204105
+      ]
+    },
+    {
+      "name": "bilateral_mass350_forward240mm_pitch39_box050mm_keep_lean",
+      "file": "bilateral_mass350_forward240mm_pitch39_box050mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.35,
+      "target_forward_m": 0.24,
+      "reference_pitch_deg": 39.0,
+      "attach_s": 7.899,
+      "hold_min_tool_error_m": 0.0017136412814057027,
+      "final_payload_height_m": 0.16237382717539248,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.0244273496138047,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        39.23469727613553,
+        39.49361612708555
+      ]
+    },
+    {
+      "name": "bilateral_mass550_forward240mm_pitch39_box050mm_keep_lean",
+      "file": "bilateral_mass550_forward240mm_pitch39_box050mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.55,
+      "target_forward_m": 0.24,
+      "reference_pitch_deg": 39.0,
+      "attach_s": 7.899,
+      "hold_min_tool_error_m": 0.0015534508945019585,
+      "final_payload_height_m": 0.16225208181907202,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.02418310059422434,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        39.214882000480834,
+        39.4889002882015
+      ]
+    },
+    {
+      "name": "bilateral_mass750_forward240mm_pitch39_box050mm_keep_lean",
+      "file": "bilateral_mass750_forward240mm_pitch39_box050mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.75,
+      "target_forward_m": 0.24,
+      "reference_pitch_deg": 39.0,
+      "attach_s": 7.899,
+      "hold_min_tool_error_m": 0.0015642841049466395,
+      "final_payload_height_m": 0.16213057568159203,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.023938600791134808,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        39.20436507624577,
+        39.484125788531685
+      ]
+    },
+    {
+      "name": "bilateral_mass150_forward250mm_pitch39_box050mm_keep_lean",
+      "file": "bilateral_mass150_forward250mm_pitch39_box050mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.15,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 39.0,
+      "attach_s": 7.76,
+      "hold_min_tool_error_m": 0.0021093343794813552,
+      "final_payload_height_m": 0.16253936951049294,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.024985003008944802,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        39.24988675700403,
+        39.47243788304604
+      ]
+    },
+    {
+      "name": "bilateral_mass550_forward250mm_pitch39_box050mm_keep_lean",
+      "file": "bilateral_mass550_forward250mm_pitch39_box050mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.55,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 39.0,
+      "attach_s": 7.76,
+      "hold_min_tool_error_m": 0.001380212238010787,
+      "final_payload_height_m": 0.16230594100120932,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.024475247571343926,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        39.21644464365734,
+        39.46437851087482
+      ]
+    },
+    {
+      "name": "bilateral_mass750_forward250mm_pitch39_box050mm_keep_lean",
+      "file": "bilateral_mass750_forward250mm_pitch39_box050mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.75,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 39.0,
+      "attach_s": 7.76,
+      "hold_min_tool_error_m": 0.0014448788339391924,
+      "final_payload_height_m": 0.1621882144816501,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.024216320668460713,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        39.21435589290812,
+        39.46005345497743
+      ]
+    },
+    {
+      "name": "bilateral_mass150_forward240mm_pitch40_box050mm_keep_lean",
+      "file": "bilateral_mass150_forward240mm_pitch40_box050mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.15,
+      "target_forward_m": 0.24,
+      "reference_pitch_deg": 40.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.002641955083263535,
+      "final_payload_height_m": 0.1633044192513204,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.02389108630842924,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        40.04553776134689,
+        40.40760734475217
+      ]
+    },
+    {
+      "name": "bilateral_mass350_forward240mm_pitch40_box050mm_keep_lean",
+      "file": "bilateral_mass350_forward240mm_pitch40_box050mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.35,
+      "target_forward_m": 0.24,
+      "reference_pitch_deg": 40.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0016211112687130112,
+      "final_payload_height_m": 0.16319335991481485,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.023651923297754486,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        40.02157950049702,
+        40.40450615788349
+      ]
+    },
+    {
+      "name": "bilateral_mass550_forward240mm_pitch40_box050mm_keep_lean",
+      "file": "bilateral_mass550_forward240mm_pitch40_box050mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.55,
+      "target_forward_m": 0.24,
+      "reference_pitch_deg": 40.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0014936667578936348,
+      "final_payload_height_m": 0.16308057900161185,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.023411696841616304,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        40.01438654760528,
+        40.40128882666764
+      ]
+    },
+    {
+      "name": "bilateral_mass750_forward240mm_pitch40_box050mm_keep_lean",
+      "file": "bilateral_mass750_forward240mm_pitch40_box050mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.75,
+      "target_forward_m": 0.24,
+      "reference_pitch_deg": 40.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0015221824667507706,
+      "final_payload_height_m": 0.16296800188177163,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.02316849254133434,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        40.01305622821987,
+        40.39798203867409
+      ]
+    },
+    {
+      "name": "bilateral_mass150_forward250mm_pitch40_box050mm_keep_lean",
+      "file": "bilateral_mass150_forward250mm_pitch40_box050mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.15,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 40.0,
+      "attach_s": 7.8180000000000005,
+      "hold_min_tool_error_m": 0.0013314925557854583,
+      "final_payload_height_m": 0.16281742694507265,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.024891725369726534,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        40.21784854570073,
+        40.39190809826303
+      ]
+    },
+    {
+      "name": "bilateral_mass250_forward250mm_pitch40_box040mm_keep_lean",
+      "file": "bilateral_mass250_forward250mm_pitch40_box040mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.04,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.25,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 40.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0012645171440337532,
+      "final_payload_height_m": 0.15873638251640151,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.024800887485796255,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        39.990541193304935,
+        40.21988353287602
+      ]
+    },
+    {
+      "name": "bilateral_mass250_forward250mm_pitch40_box065mm_keep_lean",
+      "file": "bilateral_mass250_forward250mm_pitch40_box065mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.065,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.25,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 40.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0010598718815508907,
+      "final_payload_height_m": 0.16998687637952503,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.024844923740300222,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        40.20394362918619,
+        40.45925773738584
+      ]
+    },
+    {
+      "name": "bilateral_mass350_forward250mm_pitch40_box050mm_keep_lean",
+      "file": "bilateral_mass350_forward250mm_pitch40_box050mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.35,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 40.0,
+      "attach_s": 7.8180000000000005,
+      "hold_min_tool_error_m": 0.0012112178709777952,
+      "final_payload_height_m": 0.16269905617071237,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.024643932482967135,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        40.21899487412459,
+        40.388430499095904
+      ]
+    },
+    {
+      "name": "bilateral_mass750_forward250mm_pitch40_box050mm_keep_lean",
+      "file": "bilateral_mass750_forward250mm_pitch40_box050mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.75,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 40.0,
+      "attach_s": 7.8180000000000005,
+      "hold_min_tool_error_m": 0.001385348032968596,
+      "final_payload_height_m": 0.16246754515962222,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.024137367353529837,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        40.218397187285426,
+        40.382274426714986
+      ]
+    },
+    {
+      "name": "bilateral_mass150_forward240mm_pitch41_box050mm_keep_lean",
+      "file": "bilateral_mass150_forward240mm_pitch41_box050mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.15,
+      "target_forward_m": 0.24,
+      "reference_pitch_deg": 41.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0015372692184229908,
+      "final_payload_height_m": 0.1636156632559629,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.02530164719563752,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.19552411832093,
+        41.33511443633137
+      ]
+    },
+    {
+      "name": "bilateral_mass350_forward240mm_pitch41_box050mm_keep_lean",
+      "file": "bilateral_mass350_forward240mm_pitch41_box050mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.35,
+      "target_forward_m": 0.24,
+      "reference_pitch_deg": 41.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0012621519532214484,
+      "final_payload_height_m": 0.16350017643517248,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.025067050774378295,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.19447316887921,
+        41.33331417795032
+      ]
+    },
+    {
+      "name": "bilateral_mass550_forward240mm_pitch41_box050mm_keep_lean",
+      "file": "bilateral_mass550_forward240mm_pitch41_box050mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.55,
+      "target_forward_m": 0.24,
+      "reference_pitch_deg": 41.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0013106038152988486,
+      "final_payload_height_m": 0.16338210071165382,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.024841483103630244,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.19314482069497,
+        41.33126005048141
+      ]
+    },
+    {
+      "name": "bilateral_mass750_forward240mm_pitch41_box050mm_keep_lean",
+      "file": "bilateral_mass750_forward240mm_pitch41_box050mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.75,
+      "target_forward_m": 0.24,
+      "reference_pitch_deg": 41.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0014086098125489352,
+      "final_payload_height_m": 0.1632646905267097,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.024602363017479856,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.191879016084734,
+        41.328921592049944
+      ]
+    },
+    {
+      "name": "bilateral_mass150_forward250mm_pitch41_box050mm_keep_lean",
+      "file": "bilateral_mass150_forward250mm_pitch41_box050mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.15,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 41.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0010763021280204897,
+      "final_payload_height_m": 0.16335124351034658,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.024207050166100825,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.16478472668805,
+        41.311070105954606
+      ]
+    },
+    {
+      "name": "bilateral_mass350_forward250mm_pitch41_box050mm_keep_lean",
+      "file": "bilateral_mass350_forward250mm_pitch41_box050mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.35,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 41.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0011267192191100983,
+      "final_payload_height_m": 0.16324527645296594,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.02395968229777249,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.16575440002571,
+        41.308102873362955
+      ]
+    },
+    {
+      "name": "bilateral_mass550_forward250mm_pitch41_box050mm_keep_lean",
+      "file": "bilateral_mass550_forward250mm_pitch41_box050mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.55,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 41.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0012395951548716598,
+      "final_payload_height_m": 0.16313254908260386,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.023701662879909366,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.16585555270431,
+        41.30520104938715
+      ]
+    },
+    {
+      "name": "bilateral_mass750_forward250mm_pitch41_box050mm_keep_lean",
+      "file": "bilateral_mass750_forward250mm_pitch41_box050mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.75,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 41.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0013809469682309387,
+      "final_payload_height_m": 0.16378553294130924,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.005293096494950887,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        40.969576906766974,
+        41.08029524045106
+      ]
+    },
+    {
+      "name": "bilateral_mass150_forward240mm_pitch42_box050mm_keep_lean",
+      "file": "bilateral_mass150_forward240mm_pitch42_box050mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.15,
+      "target_forward_m": 0.24,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0011086590576700629,
+      "final_payload_height_m": 0.16307808962025055,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.024869665721197854,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        42.13228896193965,
+        42.23218644725608
+      ]
+    },
+    {
+      "name": "bilateral_mass350_forward240mm_pitch42_box050mm_keep_lean",
+      "file": "bilateral_mass350_forward240mm_pitch42_box050mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.35,
+      "target_forward_m": 0.24,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0011400182507046346,
+      "final_payload_height_m": 0.16296110814079381,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.02464006259825392,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        42.13094547935536,
+        42.230710682000435
+      ]
+    },
+    {
+      "name": "bilateral_mass550_forward240mm_pitch42_box050mm_keep_lean",
+      "file": "bilateral_mass550_forward240mm_pitch42_box050mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.55,
+      "target_forward_m": 0.24,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0012998128865878995,
+      "final_payload_height_m": 0.16333700800236417,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.004534144800048587,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.982455540814385,
+        42.08610489971952
+      ]
+    },
+    {
+      "name": "bilateral_mass750_forward240mm_pitch42_box050mm_keep_lean",
+      "file": "bilateral_mass750_forward240mm_pitch42_box050mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.75,
+      "target_forward_m": 0.24,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0013980914358632014,
+      "final_payload_height_m": 0.1632134774688771,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.004445784567154028,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.98304313147451,
+        42.08642096631377
+      ]
+    },
+    {
+      "name": "bilateral_mass250_forward242mm_pitch42_box050mm_keep_lean",
+      "file": "bilateral_mass250_forward242mm_pitch42_box050mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.25,
+      "target_forward_m": 0.242,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 8.074,
+      "hold_min_tool_error_m": 0.001469246136869943,
+      "final_payload_height_m": 0.16420011790463598,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.013959680827284424,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.58234584190471,
+        42.02626814819101
+      ]
+    },
+    {
+      "name": "bilateral_mass450_forward242mm_pitch42_box050mm_keep_lean",
+      "file": "bilateral_mass450_forward242mm_pitch42_box050mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.45,
+      "target_forward_m": 0.242,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 8.074,
+      "hold_min_tool_error_m": 0.0013299245973052546,
+      "final_payload_height_m": 0.16407180832581636,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.013855859585776962,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.58429405243429,
+        42.02722160052333
+      ]
+    },
+    {
+      "name": "bilateral_mass600_forward242mm_pitch42_box050mm_keep_lean",
+      "file": "bilateral_mass600_forward242mm_pitch42_box050mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.6,
+      "target_forward_m": 0.242,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 8.074,
+      "hold_min_tool_error_m": 0.0013607366799201232,
+      "final_payload_height_m": 0.16397859412313945,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.01377798494206048,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.58530753505854,
+        42.02738789767169
+      ]
+    },
+    {
+      "name": "bilateral_mass250_forward246mm_pitch42_box050mm_keep_lean",
+      "file": "bilateral_mass250_forward246mm_pitch42_box050mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.25,
+      "target_forward_m": 0.246,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 7.747,
+      "hold_min_tool_error_m": 0.0010866756281032194,
+      "final_payload_height_m": 0.16317332137027815,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.024664351878944092,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        42.12382454996611,
+        42.23191621067837
+      ]
+    },
+    {
+      "name": "bilateral_mass450_forward246mm_pitch42_box050mm_keep_lean",
+      "file": "bilateral_mass450_forward246mm_pitch42_box050mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.45,
+      "target_forward_m": 0.246,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 7.747,
+      "hold_min_tool_error_m": 0.001182714148000078,
+      "final_payload_height_m": 0.16305182250098985,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.02441719420074962,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        42.12266341011001,
+        42.23027708387295
+      ]
+    },
+    {
+      "name": "bilateral_mass600_forward246mm_pitch42_box050mm_keep_lean",
+      "file": "bilateral_mass600_forward246mm_pitch42_box050mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.6,
+      "target_forward_m": 0.246,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 7.747,
+      "hold_min_tool_error_m": 0.001273291451222308,
+      "final_payload_height_m": 0.16348199625349552,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.004433029878449567,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.98284436018422,
+        42.088504344229094
+      ]
+    },
+    {
+      "name": "bilateral_mass250_forward248mm_pitch42_box050mm_keep_lean",
+      "file": "bilateral_mass250_forward248mm_pitch42_box050mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.25,
+      "target_forward_m": 0.248,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 8.079,
+      "hold_min_tool_error_m": 0.0010908953715267477,
+      "final_payload_height_m": 0.16316035234316215,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.02534006105228985,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        42.13231111214257,
+        42.243972592228324
+      ]
+    },
+    {
+      "name": "bilateral_mass450_forward248mm_pitch42_box050mm_keep_lean",
+      "file": "bilateral_mass450_forward248mm_pitch42_box050mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.45,
+      "target_forward_m": 0.248,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 8.079,
+      "hold_min_tool_error_m": 0.0011842935293287233,
+      "final_payload_height_m": 0.16304416287882248,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.025093640359797935,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        42.13184538634627,
+        42.244293841802495
+      ]
+    },
+    {
+      "name": "bilateral_mass600_forward248mm_pitch42_box050mm_keep_lean",
+      "file": "bilateral_mass600_forward248mm_pitch42_box050mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.6,
+      "target_forward_m": 0.248,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 8.079,
+      "hold_min_tool_error_m": 0.0012716088629647327,
+      "final_payload_height_m": 0.1634891142318342,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.005979716718392489,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.99084277900248,
+        42.107478174825154
+      ]
+    },
+    {
+      "name": "bilateral_mass150_forward250mm_pitch42_box050mm_keep_lean",
+      "file": "bilateral_mass150_forward250mm_pitch42_box050mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.15,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 8.277000000000001,
+      "hold_min_tool_error_m": 0.0011115754647371386,
+      "final_payload_height_m": 0.16310502373699814,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.024588003941165625,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        42.124661210077534,
+        42.2307109599512
+      ]
+    },
+    {
+      "name": "bilateral_mass250_forward250mm_pitch42_box065mm_keep_lean",
+      "file": "bilateral_mass250_forward250mm_pitch42_box065mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.065,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.25,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0010723534982910587,
+      "final_payload_height_m": 0.17108321359251707,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.024813461346300563,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        42.11899033771153,
+        42.27602872244835
+      ]
+    },
+    {
+      "name": "bilateral_mass550_forward250mm_pitch42_box050mm_keep_lean",
+      "file": "bilateral_mass550_forward250mm_pitch42_box050mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.55,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 8.277000000000001,
+      "hold_min_tool_error_m": 0.001245052778998352,
+      "final_payload_height_m": 0.16340861676198004,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.005171334549051443,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.98676206978429,
+        42.08887038176097
+      ]
+    },
+    {
+      "name": "bilateral_mass550_forward250mm_pitch42_box065mm_keep_lean",
+      "file": "bilateral_mass550_forward250mm_pitch42_box065mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.065,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.55,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0012345593344728028,
+      "final_payload_height_m": 0.17092399637164488,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.024431454957591144,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        42.11572640019847,
+        42.27294716664727
+      ]
+    },
+    {
+      "name": "bilateral_mass750_forward250mm_pitch42_box050mm_keep_lean",
+      "file": "bilateral_mass750_forward250mm_pitch42_box050mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.05,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.75,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 8.277000000000001,
+      "hold_min_tool_error_m": 0.0013637778806980447,
+      "final_payload_height_m": 0.1632857518844407,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.005170938078102533,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.987477218466864,
+        42.089487073849696
+      ]
+    },
+    {
+      "name": "bilateral_mass350_forward260mm_pitch42_box080mm_extend_knees",
+      "file": "bilateral_mass350_forward260mm_pitch42_box080mm_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "box_height_m": 0.08,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.35,
+      "target_forward_m": 0.26,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.001117823348257882,
+      "final_payload_height_m": 0.3785179158934548,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.011789114602641875,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.61537759494324,
+        42.21517914424645
+      ],
+      "pickup_knee_flexion_deg": [
+        96.96557503281812,
+        96.99219430682533
+      ],
+      "final_knee_flexion_deg": [
+        10.804523581336282,
+        10.623461997769175
+      ]
+    },
+    {
+      "name": "bilateral_mass350_forward270mm_pitch42_box080mm_extend_knees",
+      "file": "bilateral_mass350_forward270mm_pitch42_box080mm_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "box_height_m": 0.08,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.35,
+      "target_forward_m": 0.27,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0011239067276556174,
+      "final_payload_height_m": 0.3785060240710457,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.011891878973663717,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        41.631586258201324,
+        42.21656730305693
+      ],
+      "pickup_knee_flexion_deg": [
+        97.0774704253347,
+        97.09412883824643
+      ],
+      "final_knee_flexion_deg": [
+        10.827908965425745,
+        10.643771582075981
+      ]
+    },
+    {
+      "name": "bilateral_mass350_forward260mm_pitch42_box080mm_keep_lean",
+      "file": "bilateral_mass350_forward260mm_pitch42_box080mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.08,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.35,
+      "target_forward_m": 0.26,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.001117823348257882,
+      "final_payload_height_m": 0.1782248045809386,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.024598240421683907,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        42.11124785957295,
+        42.31467459745216
+      ]
+    },
+    {
+      "name": "bilateral_mass350_forward270mm_pitch42_box080mm_keep_lean",
+      "file": "bilateral_mass350_forward270mm_pitch42_box080mm_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "box_height_m": 0.08,
+      "final_phase": "loaded_forward_hold",
+      "hands": "both",
+      "payload_mass_kg": 0.35,
+      "target_forward_m": 0.27,
+      "reference_pitch_deg": 42.0,
+      "attach_s": 7.649,
+      "hold_min_tool_error_m": 0.0011239067276556174,
+      "final_payload_height_m": 0.1782697686883338,
+      "both_feet_support_fraction": 1.0,
+      "max_foot_displacement_m": 0.024611773736268622,
+      "payload_robot_collision_enabled": true,
+      "payload_robot_penetration_steps": 0,
+      "loaded_pitch_range_deg": [
+        42.11489305523476,
+        42.30486858874588
+      ]
+    }
+  ],
+  "bilateral_pickup_splits": {
+    "train": [
+      "bilateral_mass035_forward025_pitch42_keep_lean",
+      "bilateral_mass035_forward025_pitch42_extend_knees",
+      "bilateral_mass350_forward250mm_pitch39_keep_lean",
+      "bilateral_mass200_forward240mm_pitch42_keep_lean",
+      "bilateral_mass500_forward250mm_pitch42_keep_lean",
+      "bilateral_mass650_forward250mm_pitch42_keep_lean",
+      "bilateral_mass350_forward250mm_pitch39_extend_knees",
+      "bilateral_mass500_forward250mm_pitch40_extend_knees",
+      "bilateral_mass350_forward245mm_pitch42_extend_knees",
+      "bilateral_mass350_forward240mm_pitch42_extend_knees",
+      "bilateral_mass200_forward250mm_pitch42_extend_knees",
+      "bilateral_mass500_forward250mm_pitch42_extend_knees",
+      "bilateral_mass650_forward250mm_pitch42_extend_knees",
+      "bilateral_mass150_forward240mm_pitch39_box050mm_extend_knees",
+      "bilateral_mass350_forward240mm_pitch39_box050mm_extend_knees",
+      "bilateral_mass550_forward240mm_pitch39_box050mm_extend_knees",
+      "bilateral_mass750_forward240mm_pitch39_box050mm_extend_knees",
+      "bilateral_mass150_forward250mm_pitch39_box050mm_extend_knees",
+      "bilateral_mass550_forward250mm_pitch39_box050mm_extend_knees",
+      "bilateral_mass750_forward250mm_pitch39_box050mm_extend_knees",
+      "bilateral_mass150_forward240mm_pitch40_box050mm_extend_knees",
+      "bilateral_mass350_forward240mm_pitch40_box050mm_extend_knees",
+      "bilateral_mass550_forward240mm_pitch40_box050mm_extend_knees",
+      "bilateral_mass750_forward240mm_pitch40_box050mm_extend_knees",
+      "bilateral_mass150_forward250mm_pitch40_box050mm_extend_knees",
+      "bilateral_mass250_forward250mm_pitch40_box040mm_extend_knees",
+      "bilateral_mass250_forward250mm_pitch40_box065mm_extend_knees",
+      "bilateral_mass350_forward250mm_pitch40_box050mm_extend_knees",
+      "bilateral_mass750_forward250mm_pitch40_box050mm_extend_knees",
+      "bilateral_mass150_forward240mm_pitch41_box050mm_extend_knees",
+      "bilateral_mass350_forward240mm_pitch41_box050mm_extend_knees",
+      "bilateral_mass550_forward240mm_pitch41_box050mm_extend_knees",
+      "bilateral_mass750_forward240mm_pitch41_box050mm_extend_knees",
+      "bilateral_mass150_forward250mm_pitch41_box050mm_extend_knees",
+      "bilateral_mass350_forward250mm_pitch41_box050mm_extend_knees",
+      "bilateral_mass550_forward250mm_pitch41_box050mm_extend_knees",
+      "bilateral_mass750_forward250mm_pitch41_box050mm_extend_knees",
+      "bilateral_mass150_forward240mm_pitch42_box050mm_extend_knees",
+      "bilateral_mass550_forward240mm_pitch42_box050mm_extend_knees",
+      "bilateral_mass750_forward240mm_pitch42_box050mm_extend_knees",
+      "bilateral_mass250_forward242mm_pitch42_box050mm_extend_knees",
+      "bilateral_mass450_forward242mm_pitch42_box050mm_extend_knees",
+      "bilateral_mass600_forward242mm_pitch42_box050mm_extend_knees",
+      "bilateral_mass250_forward246mm_pitch42_box050mm_extend_knees",
+      "bilateral_mass450_forward246mm_pitch42_box050mm_extend_knees",
+      "bilateral_mass600_forward246mm_pitch42_box050mm_extend_knees",
+      "bilateral_mass250_forward248mm_pitch42_box050mm_extend_knees",
+      "bilateral_mass450_forward248mm_pitch42_box050mm_extend_knees",
+      "bilateral_mass600_forward248mm_pitch42_box050mm_extend_knees",
+      "bilateral_mass150_forward250mm_pitch42_box050mm_extend_knees",
+      "bilateral_mass250_forward250mm_pitch42_box065mm_extend_knees",
+      "bilateral_mass550_forward250mm_pitch42_box050mm_extend_knees",
+      "bilateral_mass550_forward250mm_pitch42_box065mm_extend_knees",
+      "bilateral_mass750_forward250mm_pitch42_box050mm_extend_knees",
+      "bilateral_mass150_forward240mm_pitch39_box050mm_keep_lean",
+      "bilateral_mass350_forward240mm_pitch39_box050mm_keep_lean",
+      "bilateral_mass550_forward240mm_pitch39_box050mm_keep_lean",
+      "bilateral_mass750_forward240mm_pitch39_box050mm_keep_lean",
+      "bilateral_mass150_forward250mm_pitch39_box050mm_keep_lean",
+      "bilateral_mass550_forward250mm_pitch39_box050mm_keep_lean",
+      "bilateral_mass750_forward250mm_pitch39_box050mm_keep_lean",
+      "bilateral_mass150_forward240mm_pitch40_box050mm_keep_lean",
+      "bilateral_mass350_forward240mm_pitch40_box050mm_keep_lean",
+      "bilateral_mass550_forward240mm_pitch40_box050mm_keep_lean",
+      "bilateral_mass750_forward240mm_pitch40_box050mm_keep_lean",
+      "bilateral_mass150_forward250mm_pitch40_box050mm_keep_lean",
+      "bilateral_mass250_forward250mm_pitch40_box040mm_keep_lean",
+      "bilateral_mass250_forward250mm_pitch40_box065mm_keep_lean",
+      "bilateral_mass350_forward250mm_pitch40_box050mm_keep_lean",
+      "bilateral_mass750_forward250mm_pitch40_box050mm_keep_lean",
+      "bilateral_mass150_forward240mm_pitch41_box050mm_keep_lean",
+      "bilateral_mass350_forward240mm_pitch41_box050mm_keep_lean",
+      "bilateral_mass550_forward240mm_pitch41_box050mm_keep_lean",
+      "bilateral_mass750_forward240mm_pitch41_box050mm_keep_lean",
+      "bilateral_mass150_forward250mm_pitch41_box050mm_keep_lean",
+      "bilateral_mass350_forward250mm_pitch41_box050mm_keep_lean",
+      "bilateral_mass550_forward250mm_pitch41_box050mm_keep_lean",
+      "bilateral_mass750_forward250mm_pitch41_box050mm_keep_lean",
+      "bilateral_mass150_forward240mm_pitch42_box050mm_keep_lean",
+      "bilateral_mass350_forward240mm_pitch42_box050mm_keep_lean",
+      "bilateral_mass550_forward240mm_pitch42_box050mm_keep_lean",
+      "bilateral_mass750_forward240mm_pitch42_box050mm_keep_lean",
+      "bilateral_mass250_forward242mm_pitch42_box050mm_keep_lean",
+      "bilateral_mass450_forward242mm_pitch42_box050mm_keep_lean",
+      "bilateral_mass600_forward242mm_pitch42_box050mm_keep_lean",
+      "bilateral_mass250_forward246mm_pitch42_box050mm_keep_lean",
+      "bilateral_mass450_forward246mm_pitch42_box050mm_keep_lean",
+      "bilateral_mass600_forward246mm_pitch42_box050mm_keep_lean",
+      "bilateral_mass250_forward248mm_pitch42_box050mm_keep_lean",
+      "bilateral_mass450_forward248mm_pitch42_box050mm_keep_lean",
+      "bilateral_mass600_forward248mm_pitch42_box050mm_keep_lean",
+      "bilateral_mass150_forward250mm_pitch42_box050mm_keep_lean",
+      "bilateral_mass250_forward250mm_pitch42_box065mm_keep_lean",
+      "bilateral_mass550_forward250mm_pitch42_box050mm_keep_lean",
+      "bilateral_mass550_forward250mm_pitch42_box065mm_keep_lean",
+      "bilateral_mass750_forward250mm_pitch42_box050mm_keep_lean",
+      "bilateral_mass350_forward260mm_pitch42_box080mm_extend_knees",
+      "bilateral_mass350_forward270mm_pitch42_box080mm_extend_knees",
+      "bilateral_mass350_forward260mm_pitch42_box080mm_keep_lean",
+      "bilateral_mass350_forward270mm_pitch42_box080mm_keep_lean"
+    ],
+    "validation": [
+      "bilateral_mass425_forward250mm_pitch41_extend_knees",
+      "bilateral_mass275_forward250mm_pitch42_extend_knees",
+      "bilateral_mass425_forward250mm_pitch41_keep_lean"
+    ]
+  }
+}

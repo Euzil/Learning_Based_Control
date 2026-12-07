@@ -37,6 +37,7 @@ class TrainConfig:
   """Initialize only the Actor from distill_wbc.py; Critic/optimizer remain fresh."""
   resume_checkpoint: str | None = None
   """Resume a full PPO checkpoint; mutually exclusive with Actor initialization."""
+  random_episode_lengths: bool = True
   export_onnx: bool = True
   """Export the final policy (+ deployment metadata) to <log_dir>/exported/model_<iter>/
   when training ends, also when stopped with Ctrl+C."""
@@ -98,7 +99,7 @@ def run_train(task_id: str, cfg: TrainConfig, log_dir: Path) -> None:
       validate_teacher_contract(vec_env, runner.alg.teacher)
     interrupted = False
     try:
-      runner.learn(num_learning_iterations=cfg.agent.max_iterations, init_at_random_ep_len=True)
+      runner.learn(num_learning_iterations=cfg.agent.max_iterations, init_at_random_ep_len=cfg.random_episode_lengths)
     except KeyboardInterrupt:
       interrupted = True
       print("[INFO] Training interrupted, saving final checkpoint.")

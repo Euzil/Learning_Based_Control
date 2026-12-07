@@ -48,9 +48,9 @@ def robot_spec(payload=False):
   return spec
 
 
-def wbc_env_cfg(play=False, stage="distill"):
-  teacher = OnnxTeacher(DEFAULT_TEACHER)
-  metadata = teacher.metadata
+def wbc_env_cfg(play=False, stage="distill", *, metadata=None):
+  if metadata is None:
+    metadata = OnnxTeacher(DEFAULT_TEACHER).metadata
   cfg = pm01_locomotion_env_cfg()
   cfg.scene.terrain = TerrainEntityCfg(terrain_type="plane")
   robot = cfg.scene.entities["robot"]

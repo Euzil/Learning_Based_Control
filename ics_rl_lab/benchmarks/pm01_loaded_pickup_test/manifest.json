@@ -1,0 +1,106 @@
+{
+  "schema": "pm01_wbc_pickup_test_v1",
+  "control_dt_s": 0.02,
+  "duration_s": 20.0,
+  "scene": "bilateral pickup payload scene from scripts/validate_loaded_pickup.py",
+  "payload_robot_collision_enabled": true,
+  "attach_radius_m": 0.035,
+  "attach_hold_s": 0.15,
+  "attach_window_s": [
+    7.5,
+    10
+  ],
+  "minimum_loaded_box_center_height_m": 0.125,
+  "max_loaded_pitch_error_deg": 5,
+  "max_final_knee_flexion_deg": 15,
+  "cases": [
+    {
+      "id": "pickup_p40_m550_extend_knees",
+      "file": "pickup_p40_m550_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "payload_mass_kg": 0.55,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 40.0,
+      "target_world_m": [
+        [
+          0.2154927771022743,
+          0.24000024952000243,
+          0.05
+        ],
+        [
+          0.2154927771022743,
+          -0.23999975047999755,
+          0.05
+        ]
+      ],
+      "requested_knee_outward_m": 0.055,
+      "final_payload_height_m": 0.36330426161844126
+    },
+    {
+      "id": "pickup_p42_m300_extend_knees",
+      "file": "pickup_p42_m300_extend_knees.npz",
+      "lift_style": "extend_knees",
+      "payload_mass_kg": 0.3,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 42.0,
+      "target_world_m": [
+        [
+          0.2154927771022743,
+          0.24000024952000243,
+          0.05
+        ],
+        [
+          0.2154927771022743,
+          -0.23999975047999755,
+          0.05
+        ]
+      ],
+      "requested_knee_outward_m": 0.055,
+      "final_payload_height_m": 0.36358414378678333
+    },
+    {
+      "id": "pickup_p40_m550_keep_lean",
+      "file": "pickup_p40_m550_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "payload_mass_kg": 0.55,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 40.0,
+      "target_world_m": [
+        [
+          0.2154927771022743,
+          0.24000024952000243,
+          0.05
+        ],
+        [
+          0.2154927771022743,
+          -0.23999975047999755,
+          0.05
+        ]
+      ],
+      "requested_knee_outward_m": 0.055,
+      "final_payload_height_m": 0.16258255416597386
+    },
+    {
+      "id": "pickup_p42_m300_keep_lean",
+      "file": "pickup_p42_m300_keep_lean.npz",
+      "lift_style": "keep_lean",
+      "payload_mass_kg": 0.3,
+      "target_forward_m": 0.25,
+      "reference_pitch_deg": 42.0,
+      "target_world_m": [
+        [
+          0.2154927771022743,
+          0.24000024952000243,
+          0.05
+        ],
+        [
+          0.2154927771022743,
+          -0.23999975047999755,
+          0.05
+        ]
+      ],
+      "requested_knee_outward_m": 0.055,
+      "final_payload_height_m": 0.16302174165580036
+    }
+  ]
+}

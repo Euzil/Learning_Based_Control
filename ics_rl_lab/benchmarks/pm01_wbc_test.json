@@ -1,0 +1,19 @@
+{
+  "schema": "pm01_wbc_test_index_v1",
+  "control_dt_s": 0.02,
+  "baseline_onnx": "../../wholebody_teleop_ws/models/pm01_wbc/20260721_211647.onnx",
+  "suites": {
+    "loaded_pickup": {
+      "file": "pm01_loaded_pickup_test/manifest.json",
+      "evaluator": "../scripts/evaluate_wbc_fixed.py"
+    },
+    "bend_reach": {
+      "file": "pm01_bend_reach_eval.json",
+      "evaluator": "../scripts/evaluate_bend_reach.py"
+    },
+    "stand_locomotion_turn": {
+      "file": "pm01_wbc_locomotion_test.json",
+      "evaluator": "../scripts/evaluate_wbc_fixed.py"
+    }
+  }
+}

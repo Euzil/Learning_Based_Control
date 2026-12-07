@@ -14,7 +14,7 @@ from ics_rl_lab.tasks.teleop_wbc.references import (
   set_reference_cases,
 )
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 TRAIN_DATASET = ROOT / "datasets/pm01_bend_reach_train.json"
 BASELINE_ACTOR = ROOT / "logs/actor_init/pm01_wbc_20260721_211647.pt"
 

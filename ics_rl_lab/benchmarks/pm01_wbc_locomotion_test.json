@@ -1,0 +1,251 @@
+{
+  "schema": "pm01_wbc_locomotion_cases_v1",
+  "control_dt_s": 0.02,
+  "terrain": "flat",
+  "command_frame": "robot_heading",
+  "velocity_fields": [
+    "vx_m_s",
+    "vy_m_s",
+    "yaw_rate_rad_s"
+  ],
+  "nominal_height_m": 0.8,
+  "default_phase_durations_s": {
+    "settle": 2,
+    "ramp_in": 1,
+    "track": 4,
+    "ramp_out": 1,
+    "recover": 2
+  },
+  "cases": [
+    {
+      "id": "test_stand_01",
+      "category": "stand",
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "height_m": 0.675
+    },
+    {
+      "id": "test_stand_02",
+      "category": "stand",
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "height_m": 0.725
+    },
+    {
+      "id": "test_stand_03",
+      "category": "stand",
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "height_m": 0.775
+    },
+    {
+      "id": "test_forward_01",
+      "category": "forward",
+      "velocity": [
+        0.18,
+        0,
+        0
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "test_forward_02",
+      "category": "forward",
+      "velocity": [
+        0.42,
+        0,
+        0
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "test_backward_01",
+      "category": "backward",
+      "velocity": [
+        -0.18,
+        0,
+        0
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "test_backward_02",
+      "category": "backward",
+      "velocity": [
+        -0.3,
+        0,
+        0
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "test_side_step_01",
+      "category": "side_step",
+      "velocity": [
+        0,
+        -0.26,
+        0
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "test_side_step_02",
+      "category": "side_step",
+      "velocity": [
+        0,
+        -0.14,
+        0
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "test_side_step_03",
+      "category": "side_step",
+      "velocity": [
+        0,
+        0.14,
+        0
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "test_side_step_04",
+      "category": "side_step",
+      "velocity": [
+        0,
+        0.26,
+        0
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "test_turn_01",
+      "category": "turn",
+      "velocity": [
+        0,
+        0,
+        -0.75
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "test_turn_02",
+      "category": "turn",
+      "velocity": [
+        0,
+        0,
+        -0.4
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "test_turn_03",
+      "category": "turn",
+      "velocity": [
+        0,
+        0,
+        0.4
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "test_turn_04",
+      "category": "turn",
+      "velocity": [
+        0,
+        0,
+        0.75
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "test_walk_turn_01",
+      "category": "walk_turn",
+      "velocity": [
+        -0.26,
+        0,
+        -0.5
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "test_walk_turn_02",
+      "category": "walk_turn",
+      "velocity": [
+        -0.26,
+        0,
+        0.5
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "test_walk_turn_03",
+      "category": "walk_turn",
+      "velocity": [
+        0.3,
+        0,
+        -0.5
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "test_walk_turn_04",
+      "category": "walk_turn",
+      "velocity": [
+        0.3,
+        0,
+        0.5
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "test_diagonal_01",
+      "category": "diagonal",
+      "velocity": [
+        -0.24,
+        -0.16,
+        0
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "test_diagonal_02",
+      "category": "diagonal",
+      "velocity": [
+        -0.24,
+        0.16,
+        0
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "test_diagonal_03",
+      "category": "diagonal",
+      "velocity": [
+        0.32,
+        -0.16,
+        0
+      ],
+      "height_m": 0.8
+    },
+    {
+      "id": "test_diagonal_04",
+      "category": "diagonal",
+      "velocity": [
+        0.32,
+        0.16,
+        0
+      ],
+      "height_m": 0.8
+    }
+  ]
+}

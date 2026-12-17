@@ -34,6 +34,7 @@ while [ "$#" -gt 0 ]; do
             fi
             if [ "$#" -lt 4 ]; then echo 'Velocity needs VX VY YAW_RATE' >&2; exit 2; fi
             policy_velocity=("$2" "$3" "$4"); velocity_set=1; shift 4 ;;
+        --reach-feedback) policy_extra_args+=("$1"); shift ;;
         --upper-only) retarget_args+=("$1"); policy_extra_args+=("$1"); shift ;;
         --body-profile) retarget_args+=("$1" "${2:?--body-profile needs a path}");
             policy_extra_args+=("$1" "$2"); shift 2 ;;
@@ -45,6 +46,7 @@ No mode: original fixed-base Quest tracking.
 --walk / --run       Locomotion policy with Quest upper-body overrides.
 --wbc               WBC policy with Quest references, joystick movement and crouch.
                     New Quest build required; releasing sticks stops movement and holds height.
+--reach-feedback    Enable WBC hand and squat feedback in simulation.
 --upper-only        Disable controller hand-position whole-body planning.
 --model PATH        Select ONNX file for the chosen mode.
 --walk-model PATH / --run-model PATH / --wbc-model PATH
@@ -58,6 +60,9 @@ HELP
 done
 if { [ -n "$model_path" ] || [ "$velocity_set" -eq 1 ]; } && [ -z "$policy_mode" ]; then
     echo '--model/--velocity requires --walk, --run or --wbc.' >&2; exit 2
+fi
+if [[ " ${policy_extra_args[*]} " == *" --reach-feedback "* ]] && [ "$policy_mode" != wbc ]; then
+    echo '--reach-feedback requires --wbc.' >&2; exit 2
 fi
 if [ -z "$model_path" ]; then
     case "$policy_mode" in

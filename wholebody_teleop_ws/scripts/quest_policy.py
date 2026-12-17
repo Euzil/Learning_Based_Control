@@ -229,6 +229,7 @@ def main():
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', required=True)
+    parser.add_argument('--reach-feedback', action='store_true')
     parser.add_argument('--upper-only', action='store_true')
     parser.add_argument('--body-profile')
     parser.add_argument('--velocity', type=float, nargs=3, default=(0., 0., 0.))
@@ -250,6 +251,8 @@ def main():
     if model.neq:
         parser.error('Policy scene must have no equality constraints')
     limits = model.jnt_range[[model.joint(n).id for n in policy.names]].copy()
+    if args.reach_feedback and (not policy.is_wbc or args.upper_only):
+        parser.error('--reach-feedback requires WBC whole-body planning')
     planner = None
     if policy.is_wbc and not args.upper_only:
         from quest_wholebody import WholeBodyPlanner
@@ -257,7 +260,7 @@ def main():
         if args.body_profile:
             from quest_body_profile import BodyProfile
             hand_local = [a.robot_hand_local_m for a in BodyProfile.load(args.body_profile).arms]
-        planner = WholeBodyPlanner(model, policy, hand_local)
+        planner = WholeBodyPlanner(model, policy, hand_local, feedback=args.reach_feedback)
 
     import rclpy
     from rclpy.parameter import Parameter
@@ -436,7 +439,10 @@ def main():
             reference = state['reference'] if fresh else None
             body_tilt = None
             odom_fresh = state['odom'] is not None and now-state['odom_time'] <= .3
-            hand_fresh = any(now-t <= .3 for t in state['hand_times'])
+            hand_fresh = (all if args.reach_feedback else any)(
+                now-t <= .3 for t in state['hand_times'])
+            if planner and planner.feedback and not (hand_fresh and odom_fresh and fresh):
+                planner.reset()
             if (planner and fresh and odom_fresh and hand_fresh
                     and all(h is not None for h in state['hands'])):
                 if state['plan_tick'] % 3 == 0:
@@ -467,6 +473,11 @@ def main():
                 height = (planner.height_command(state['plan']['posture'][0],state['odom'][0][2])
                           if odom_fresh else policy.loco_command[3])
                 body_tilt = state['plan']['posture'][1:]
+            elif planner and height is not None and odom_fresh and fresh:
+                height = planner.posture_height(height, state['odom'][0][2])
+                if planner.feedback:
+                    pitch = np.arcsin(np.clip(2*(w*y-x*z), -1., 1.))
+                    body_tilt = (0., planner.posture_pitch(0., pitch))
             target = policy.step(state['q'], state['dq'], state['quat'], state['gyro'], cmd,
                                  reference, height=height, body_tilt=body_tilt)
             target = np.clip(target, limits[:, 0], limits[:, 1])

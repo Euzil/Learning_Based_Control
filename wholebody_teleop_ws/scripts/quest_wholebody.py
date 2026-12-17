@@ -99,10 +99,11 @@ class WholeBodyPlanner:
     """Damped whole-body IK with fixed horizontal base/yaw and anchored feet.
 
     Solve base height/roll/pitch, both legs, and arm positioning joints together.
-    Wrist/head references stay supplied by tracking. Waist yaw stays measured:
-    the loaded WBC exposes no independent waist-reference channel.
+    Wrist/head references stay supplied by tracking. This planner holds the
+    measured waist yaw and leaves the WBC waist reference at its default.
     """
-    def __init__(self, model, policy, hand_local=None):
+    def __init__(self, model, policy, hand_local=None, *, feedback=False):
+        self.feedback = feedback
         self.model, self.policy = model, policy
         self.data = mujoco.MjData(model)
         self.names = policy.names
@@ -133,6 +134,56 @@ class WholeBodyPlanner:
     def reset(self):
         self.previous = None
         self.last_result = None
+        self.correction = np.zeros((2, 3))
+        self.last_targets = None
+        self.filtered_height = None
+        self.filtered_pitch = None
+
+    def posture_height(self, desired, measured):
+        """Compensate squat under-tracking without changing the user target."""
+        if not self.feedback:
+            return desired
+        if self.filtered_height is None:
+            self.filtered_height = measured
+        self.filtered_height += .15*(measured-self.filtered_height)
+        return float(np.clip(desired + 3.0*(desired-self.filtered_height), self.lower[0], self.upper[0]))
+
+    def posture_pitch(self, desired, measured):
+        """Correct pitch bias on a direct posture request with the existing tilt guard."""
+        if not self.feedback:
+            return desired
+        if self.filtered_pitch is None:
+            self.filtered_pitch = measured
+        self.filtered_pitch += .15*(measured-self.filtered_pitch)
+        return float(np.clip(desired + .8*(desired-self.filtered_pitch), self.lower[2], self.upper[2]))
+
+    def _correct_targets(self, targets, actual):
+        # Gains assume the Quest planner runs once per three 50 Hz policy steps.
+        # Forget compensation when a controller moves elsewhere.
+        if not self.feedback:
+            return targets
+        if self.last_targets is not None:
+            move = np.linalg.norm(targets-self.last_targets, axis=1, keepdims=True)
+            error = targets-actual
+            # Common translation for a two-hand reach avoids forcing the
+            # shoulders apart when base yaw changes. Blend out for one hand.
+            symmetry = np.linalg.norm((targets[0]-targets[1])[[0,2]])
+            blend = np.clip(1.-symmetry/.15, 0., 1.)
+            error = (1.-blend)*error + blend*error.mean(axis=0)
+            # A leaky integrator rejects persistent bias without chasing a
+            # large transient or pushing farther into an unreachable target.
+            distance = np.linalg.norm(error, axis=1, keepdims=True)
+            gain = np.clip((.18-distance)/.08, 0., 1.)
+            self.correction *= np.exp(-move/.12)
+            # Slow down near equilibrium to avoid feeding hand jitter back into IK.
+            change = .11*gain*error - .04*self.correction
+            update_norm = np.linalg.norm(change, axis=1, keepdims=True)
+            self.correction += change * np.clip(update_norm/.003, .12, 1.)
+            # Bound each controller's correction to 7.5 cm, preserving direction.
+            magnitude = np.linalg.norm(self.correction, axis=1, keepdims=True)
+            self.correction /= np.maximum(1., magnitude/.075)
+        self.last_targets = targets.copy()
+        return targets+self.correction
 
     def height_command(self, planned_height, measured_height):
         # Correct the observed WBC height tracking bias; QuestPolicy applies its normal slew limit.
@@ -174,6 +225,7 @@ class WholeBodyPlanner:
         feet_pos = self.data.xpos[self.feet].copy()
         feet_rot = self.data.xmat[self.feet].reshape(2,3,3).copy()
         actual_hands = self._hand_points()
+        goals = self._correct_targets(targets, actual_hands)
         fixed[self.policy.upper_ids] = upper_reference
         seed = fixed[self.indices].copy()
         preferred = np.r_[np.clip(preferred_height,self.lower[0],self.upper[0]),0.,0.,seed]
@@ -182,7 +234,7 @@ class WholeBodyPlanner:
         for _ in range(14):
             self._set(x,fixed)
             errors, jacobians = [], []
-            for target,point,body in zip(targets,self._hand_points(),self.hands):
+            for target,point,body in zip(goals,self._hand_points(),self.hands):
                 jp,_ = self._jac(point,body,x[1])
                 errors.extend(8.*(target-point));jacobians.append(8.*jp)
             for pos,rot,body in zip(feet_pos,feet_rot,self.feet):

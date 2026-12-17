@@ -107,6 +107,42 @@ class WholeBodyTests(unittest.TestCase):
         self.assertEqual(self.planner.height_command(.35,.8),.35)
         self.assertEqual(self.planner.height_command(.8,.35),.8)
 
+    def test_feedback_is_bounded_and_reset_clears_history(self):
+        p = self.planner
+        p.feedback = True
+        goal = self.neutral + [.05, 0., -.04]
+        self.solve(goal, times=18)
+        self.assertGreater(np.linalg.norm(p.correction), 0.)
+        self.assertLessEqual(np.linalg.norm(p.correction, axis=1).max(), .075 + 1e-12)
+        p.reset()
+        self.assertIsNone(p.last_targets)
+        np.testing.assert_array_equal(p.correction, 0.)
+        np.testing.assert_array_equal(p._correct_targets(goal, self.neutral), goal)
+
+    def test_unreachable_goal_does_not_accumulate_arm_feedback(self):
+        self.planner.feedback = True
+        self.solve(self.neutral + [1., 0., -.6], times=5)
+        np.testing.assert_array_equal(self.planner.correction, 0.)
+
+    def test_symmetric_reach_rejects_opposite_hand_bias(self):
+        p = self.planner
+        p.feedback = True
+        goal = np.array([[.4, .2, .65], [.4, -.2, .65]])
+        measured = goal + [[.03, 0., 0.], [-.03, 0., 0.]]
+        for _ in range(10):
+            np.testing.assert_allclose(p._correct_targets(goal, measured), goal)
+
+    def test_posture_compensation_respects_command_limits(self):
+        p = self.planner
+        self.assertEqual(p.posture_height(.60, .70), .60)
+        self.assertEqual(p.posture_pitch(.25, .35), .25)
+        p.feedback = True
+        self.assertLess(p.posture_height(.60, .65), .60)
+        self.assertLess(p.posture_pitch(.25, .35), .25)
+        self.assertEqual(p.posture_pitch(.75, .1), p.upper[2])
+        self.assertEqual(p.posture_height(.35, .7), p.lower[0])
+        self.assertEqual(p.posture_height(.8, .6), p.upper[0])
+
     def test_controller_packet_removes_exact_offset_and_requires_metadata(self):
         line='Left controller_wrist | locomotion = 2 -.1 3 0:, 2.2, .9, 3.4, 0,0,0,1'
         side,point=parse_controller(line)

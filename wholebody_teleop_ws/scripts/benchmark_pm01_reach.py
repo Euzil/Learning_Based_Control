@@ -43,8 +43,9 @@ class FrozenActor:
         return [self.net(torch.from_numpy(next(iter(inputs.values())))).numpy()]
 
 
-def setup(config, directory, actor=None):
-    global model, policy, output
+def setup(config, directory, actor=None, feedback=False):
+    global model, policy, output, use_feedback
+    use_feedback = feedback
     model = mj.MjModel.from_xml_path(config["ik_scene"])
     policy = QuestPolicy(config["robots"][0]["joints"], DEFAULT_WBC_MODEL)
     if actor:
@@ -57,7 +58,7 @@ def trial(case):
     p, m = policy, model
     p.reset()
     d = mj.MjData(m)
-    ik = WholeBodyPlanner(m, p)
+    ik = WholeBodyPlanner(m, p, feedback=use_feedback)
     qa, va = ik.qa, ik.va
     motors = np.array(
         [np.flatnonzero(m.actuator_trnid[:, 0] == j).item() for j in ik.ids]
@@ -101,6 +102,9 @@ def trial(case):
         active = 100 <= i < 600
         ref, height, tilt = neutral, h if active else 0.8, (0, pitch if active else 0)
         plan_err = -1.0
+        if active and target is None:
+            height = ik.posture_height(h, pos[2])
+            tilt = (0, ik.posture_pitch(pitch, np.arcsin(np.clip(-r[2, 0], -1, 1))))
         if active and target is not None:
             if (i - 100) % 3 == 0:
                 local = (target - [*pos[:2], 0.0]) @ basis
@@ -232,6 +236,7 @@ if __name__ == "__main__":
         help="Additional heights and asymmetric left-hand trials",
     )
     parser.add_argument("--actor", type=Path)
+    parser.add_argument("--feedback", action="store_true")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=False)
     cases = [
@@ -267,13 +272,16 @@ if __name__ == "__main__":
             check=True,
         )
         config = yaml.safe_load((Path(tmp) / "config.yaml").read_text())
-        with mp.Pool(args.workers, setup, (config, args.out, args.actor)) as pool:
+        with mp.Pool(
+            args.workers, setup, (config, args.out, args.actor, args.feedback)
+        ) as pool:
             results = pool.map(trial, cases, chunksize=1)
     (args.out / "results.json").write_text(
         json.dumps(
             {
                 "sha256": hashlib.sha256(DEFAULT_WBC_MODEL.read_bytes()).hexdigest(),
                 "cases": results,
+                "feedback": args.feedback,
                 "actor_sha256": hashlib.sha256(args.actor.read_bytes()).hexdigest()
                 if args.actor
                 else None,

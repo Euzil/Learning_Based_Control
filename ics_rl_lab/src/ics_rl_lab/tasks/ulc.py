@@ -112,6 +112,18 @@ class ULCResidualJointPositionActionCfg(JointPositionActionCfg):
 
 
 class ULCResidualJointPositionAction(JointPositionAction):
+  def _find_targets(self, cfg):
+    # mjlab resolves joint actuators in XML order even with preserve_order=True.
+    # Both Actor outputs and arm_delta use the exported policy joint order.
+    ids, names = super()._find_targets(cfg)
+    if not cfg.preserve_order:
+      return ids, names
+    by_name = dict(zip(names, ids, strict=True))
+    ordered = list(cfg.actuator_names)
+    if len(ordered) != len(by_name) or set(ordered) != set(by_name):
+      raise ValueError("ULC requires explicit, unique actuated joint names")
+    return [by_name[name] for name in ordered], ordered
+
   def apply_actions(self):
     arm_delta = self._env.command_manager.get_term(COMMAND).arm_delta
     encoder_bias = self._entity.data.encoder_bias[:, self._target_ids]

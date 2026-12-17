@@ -235,7 +235,7 @@ def reproduction_env_cfg(play=False):
   }.items():
     rewards[name].weight = weight
 
-  feet = SceneEntityCfg("robot", body_names=("ankle_roll_l_link", "ankle_roll_r_link"))
+  feet = SceneEntityCfg("robot", body_names=["ankle_roll_l_link", "ankle_roll_r_link"])
   rewards.update(
     track_height=RewardTermCfg(func=track_height, weight=1.0),
     track_arms=RewardTermCfg(func=track_arms, weight=1.0),

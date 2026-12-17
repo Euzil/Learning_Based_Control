@@ -17,10 +17,38 @@ from quest_policy import DEFAULT_WBC_MODEL, QuestPolicy
 from quest_wholebody import WholeBodyPlanner
 
 
-def setup(config, directory):
+class FrozenActor:
+    def __init__(self, path):
+        import torch
+        from torch import nn
+
+        torch.set_num_threads(1)
+        self.net = nn.Sequential(
+            nn.Linear(872, 512),
+            nn.ELU(),
+            nn.Linear(512, 256),
+            nn.ELU(),
+            nn.Linear(256, 128),
+            nn.ELU(),
+            nn.Linear(128, 24),
+        )
+        self.net.load_state_dict(
+            torch.load(path, map_location="cpu", weights_only=True)
+        )
+        self.net.eval().requires_grad_(False)
+
+    def run(self, outputs, inputs):
+        import torch
+
+        return [self.net(torch.from_numpy(next(iter(inputs.values())))).numpy()]
+
+
+def setup(config, directory, actor=None):
     global model, policy, output
     model = mj.MjModel.from_xml_path(config["ik_scene"])
     policy = QuestPolicy(config["robots"][0]["joints"], DEFAULT_WBC_MODEL)
+    if actor:
+        policy.session = FrozenActor(actor)
     output = directory
 
 
@@ -135,6 +163,11 @@ def trial(case):
         comments="",
         header="s,height,pitch,tilt,base_xy_delta,ankle_xy_delta,lx,ly,lz,rx,ry,rz,max_hand_error,ik_error,h_cmd,pitch_cmd,speed",
     )
+    return score(case, a, origin, failure, p.dt)
+
+
+def score(case, a, origin, failure, dt):
+    name, h, pitch, x, z = case
     hold, recovery = a[250:600], a[700:]
     done = not failure
     result = {
@@ -144,7 +177,7 @@ def trial(case):
         "x": x,
         "z": z,
         "stop": failure,
-        "seconds": len(a) * p.dt,
+        "seconds": len(a) * dt,
         "peak_tilt": max(a[:, 3]),
         "peak_ankle": max(a[:, 5]),
         "peak_base": max(a[:, 4]),
@@ -198,6 +231,7 @@ if __name__ == "__main__":
         action="store_true",
         help="Additional heights and asymmetric left-hand trials",
     )
+    parser.add_argument("--actor", type=Path)
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=False)
     cases = [
@@ -233,13 +267,16 @@ if __name__ == "__main__":
             check=True,
         )
         config = yaml.safe_load((Path(tmp) / "config.yaml").read_text())
-        with mp.Pool(args.workers, setup, (config, args.out)) as pool:
+        with mp.Pool(args.workers, setup, (config, args.out, args.actor)) as pool:
             results = pool.map(trial, cases, chunksize=1)
     (args.out / "results.json").write_text(
         json.dumps(
             {
                 "sha256": hashlib.sha256(DEFAULT_WBC_MODEL.read_bytes()).hexdigest(),
                 "cases": results,
+                "actor_sha256": hashlib.sha256(args.actor.read_bytes()).hexdigest()
+                if args.actor
+                else None,
             },
             indent=2,
         )

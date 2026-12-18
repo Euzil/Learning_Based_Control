@@ -43,11 +43,11 @@ class FrozenActor:
         return [self.net(torch.from_numpy(next(iter(inputs.values())))).numpy()]
 
 
-def setup(config, directory, actor=None, feedback=False):
+def setup(config, directory, actor=None, feedback=False, model_path=DEFAULT_WBC_MODEL):
     global model, policy, output, use_feedback
     use_feedback = feedback
     model = mj.MjModel.from_xml_path(config["ik_scene"])
-    policy = QuestPolicy(config["robots"][0]["joints"], DEFAULT_WBC_MODEL)
+    policy = QuestPolicy(config["robots"][0]["joints"], model_path)
     if actor:
         policy.session = FrozenActor(actor)
     output = directory

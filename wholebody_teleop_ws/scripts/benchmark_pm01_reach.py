@@ -53,12 +53,12 @@ def setup(config, directory, actor=None, feedback=False, model_path=DEFAULT_WBC_
     output = directory
 
 
-def trial(case):
+def trial(case, planner_class=WholeBodyPlanner, audit=None):
     name, h, pitch, x, z = case
     p, m = policy, model
     p.reset()
     d = mj.MjData(m)
-    ik = WholeBodyPlanner(m, p, feedback=use_feedback)
+    ik = planner_class(m, p, feedback=use_feedback)
     qa, va = ik.qa, ik.va
     motors = np.array(
         [np.flatnonzero(m.actuator_trnid[:, 0] == j).item() for j in ik.ids]
@@ -167,6 +167,8 @@ def trial(case):
         comments="",
         header="s,height,pitch,tilt,base_xy_delta,ankle_xy_delta,lx,ly,lz,rx,ry,rz,max_hand_error,ik_error,h_cmd,pitch_cmd,speed",
     )
+    if audit is not None:
+        audit(ik)
     return score(case, a, origin, failure, p.dt)
 
 

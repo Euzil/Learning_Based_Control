@@ -2,8 +2,6 @@
 # Quest tracking: fixed base, Walk/Run overrides, or WBC references.
 set -eo pipefail
 workspace="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-source /opt/ros/humble/setup.bash
-source "$workspace/install/setup.bash"
 export ROS_DOMAIN_ID="${ROS_DOMAIN_ID:-87}" ROS_LOCALHOST_ONLY=1
 if [ -z "${XAUTHORITY:-}" ] && [ -r /tmp/quest-display.Xauthority ]; then
     export XAUTHORITY=/tmp/quest-display.Xauthority
@@ -34,7 +32,7 @@ while [ "$#" -gt 0 ]; do
             fi
             if [ "$#" -lt 4 ]; then echo 'Velocity needs VX VY YAW_RATE' >&2; exit 2; fi
             policy_velocity=("$2" "$3" "$4"); velocity_set=1; shift 4 ;;
-        --reach-feedback) policy_extra_args+=("$1"); shift ;;
+        --reach-feedback|--supported-reach) policy_extra_args+=("$1"); shift ;;
         --upper-only) retarget_args+=("$1"); policy_extra_args+=("$1"); shift ;;
         --body-profile) retarget_args+=("$1" "${2:?--body-profile needs a path}");
             policy_extra_args+=("$1" "$2"); shift 2 ;;
@@ -47,6 +45,7 @@ No mode: original fixed-base Quest tracking.
 --wbc               WBC policy with Quest references, joystick movement and crouch.
                     New Quest build required; releasing sticks stops movement and holds height.
 --reach-feedback    Enable WBC hand and squat feedback in simulation.
+--supported-reach   Phase 6 WBC simulation. Stationary stance, ignores joystick and Twist velocity.
 --upper-only        Disable controller hand-position whole-body planning.
 --model PATH        Select ONNX file for the chosen mode.
 --walk-model PATH / --run-model PATH / --wbc-model PATH
@@ -64,6 +63,11 @@ fi
 if [[ " ${policy_extra_args[*]} " == *" --reach-feedback "* ]] && [ "$policy_mode" != wbc ]; then
     echo '--reach-feedback requires --wbc.' >&2; exit 2
 fi
+if [[ " ${policy_extra_args[*]} " == *" --supported-reach "* ]]; then
+    if [[ "$policy_mode" != wbc || " ${policy_extra_args[*]} " == *" --upper-only "* ]]; then
+        echo '--supported-reach requires --wbc with whole-body planning.' >&2; exit 2
+    fi
+fi
 if [ -z "$model_path" ]; then
     case "$policy_mode" in
         walk) model_path="$workspace/models/pm01_amp_flat_walk/2026-09-27_22-30-26.onnx" ;;
@@ -71,6 +75,8 @@ if [ -z "$model_path" ]; then
         wbc) model_path="$workspace/models/pm01_wbc/20260721_211647.onnx" ;;
     esac
 fi
+source /opt/ros/humble/setup.bash
+source "$workspace/install/setup.bash"
 set -- "${retarget_args[@]}"
 if ! "$video_python" -c 'import mujoco, numpy, yaml, rclpy, aiortc, aiohttp'; then
     echo "Teleop dependencies missing. Run inside this container: bash \"$workspace/scripts/setup_quest_teleop.sh\"" >&2

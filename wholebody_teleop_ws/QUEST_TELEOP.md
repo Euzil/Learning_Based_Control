@@ -76,6 +76,10 @@ HTS_SIM_FORWARD_PORT=9010 python scripts/sockets.py --protocol tcp --host 0.0.0.
 WBC 默认启用下述手柄位置驱动的全身姿态求解；添加 `--upper-only` 可恢复只跟随上肢参考的行为。
 机器人引导标定仍在固定基座模式执行，随后用 `--body-profile` 加载。
 
+### Phase 6 双脚支撑伸手实验
+
+在仿真容器中执行 `bash scripts/run_quest_teleop.sh --wbc --supported-reach`。此模式启用 Phase 3 反馈和局部受约束 IK，固定移动速度为零，忽略摇杆和 Twist 的行走指令。仅针对静止双脚支撑设计，不能与 `--upper-only` 同用。使用 `--wbc --reach-feedback` 可回到 Phase 3。手部测试覆盖空手到达，未验证带物体负载或实机安全性。
+
 ### 左右手柄位置驱动全身姿态（WBC 默认开启）
 
 需要重新 Build And Run Quest APK：控制器数据现已附带移动偏移元数据，且仅在位置追踪有效时发送。旧 APK 的无元数据控制器包不会用于全身求解。启动命令仍为 `bash scripts/run_quest_teleop.sh --wbc`，宿主机的 visualizer 命令不变。启动 Streaming 时自然站直、面向前方，保持身体追踪和两个手柄位置均有效；首次身体帧确定本次会话的肩部锚点、方向和臂长比例，重新开始 Streaming 会重置映射。

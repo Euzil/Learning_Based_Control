@@ -9,6 +9,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from quest_wholebody import WholeBodyPlanner, HandTargetMapper, parse_controller
 from quest_policy import QuestPolicy
+from quest_constrained import SupportedPlanner
 from quest_retarget import Retargeter
 from test_quest_retarget import sample
 
@@ -42,6 +43,30 @@ class WholeBodyTests(unittest.TestCase):
         for _ in range(times):
             result=self.planner.solve(target,self.q,[0,0,0,1],.8,self.ref,.8)
         return result
+
+    def test_supported_reach_limits_and_reset(self):
+        ik = SupportedPlanner(self.model, self.policy, feedback=True)
+        args = (self.neutral + [.3, 0, -.3], self.q, [0, 0, 0, 1], .8, self.ref, .8)
+        first = ik.solve(*args)
+        self.assertLessEqual(max(first['foot_error']), .00400001)
+        self.assertLessEqual(abs(first['predicted_posture'][0] - .8), .01200001)
+        self.assertLessEqual(max(abs(first['upper'] - self.ref)), .09000001)
+        ik.reset()
+        self.assertFalse(ik.stats)
+        np.testing.assert_allclose(ik.solve(*args)['upper'], first['upper'])
+
+    def test_supported_reach_rejects_unsafe_candidate(self):
+        # Force each rejection condition independently, accepting only hold.
+        for index in range(4):
+            ik = SupportedPlanner(self.model, self.policy, feedback=True)
+            metrics = np.eye(4)[index]
+            from unittest.mock import patch
+            with patch.object(ik, '_metrics', side_effect=[np.zeros(4)] + [metrics]*5 + [np.zeros(4)]):
+                plan = ik.solve(self.neutral + [.2, 0, -.3], self.q, [0,0,0,1], .8, self.ref, .8)
+            self.assertEqual(ik.fraction, 0.)
+            np.testing.assert_allclose(plan['upper'], self.ref)
+            np.testing.assert_allclose(plan['posture'][1:], 0.)
+            self.assertEqual(ik.height_command(.5, .8), self.policy.loco_command[3])
 
     def test_forward_low_side_and_high_use_same_solver(self):
         forward=self.solve(self.neutral+[.3,0,0])

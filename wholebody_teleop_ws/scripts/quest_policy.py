@@ -230,10 +230,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', required=True)
     parser.add_argument('--reach-feedback', action='store_true')
+    parser.add_argument('--supported-reach', action='store_true',
+                        help='Phase 6 stationary double-support simulation (enables reach feedback)')
     parser.add_argument('--upper-only', action='store_true')
     parser.add_argument('--body-profile')
     parser.add_argument('--velocity', type=float, nargs=3, default=(0., 0., 0.))
     args = parser.parse_args()
+    if args.supported_reach:
+        args.reach_feedback = True
+        if any(args.velocity):
+            parser.error('--supported-reach requires a stationary base command')
     requested_velocity = vector(args.velocity, 3, 'requested velocity')
     cfg = yaml.safe_load(Path(args.config).read_text())
     robot = cfg['robots'][0]
@@ -260,7 +266,11 @@ def main():
         if args.body_profile:
             from quest_body_profile import BodyProfile
             hand_local = [a.robot_hand_local_m for a in BodyProfile.load(args.body_profile).arms]
-        planner = WholeBodyPlanner(model, policy, hand_local, feedback=args.reach_feedback)
+        if args.supported_reach:
+            from quest_constrained import SupportedPlanner
+            planner = SupportedPlanner(model, policy, hand_local, feedback=True)
+        else:
+            planner = WholeBodyPlanner(model, policy, hand_local, feedback=args.reach_feedback)
 
     import rclpy
     from rclpy.parameter import Parameter
@@ -433,7 +443,7 @@ def main():
                     goal_pub.publish(goal)
             else:
                 cmd = np.zeros(3)
-        if not fresh:
+        if not fresh or args.supported_reach:
             cmd = np.zeros(3)
         try:
             reference = state['reference'] if fresh else None
